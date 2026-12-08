@@ -55,6 +55,25 @@ _MAC_ID = re.compile(r"^([0-9A-Fa-f]{2}:){5}([0-9A-Fa-f]{2})$")
 _BRIDGE_TYPE_PREFIXES = ("BNC", "BDI")
 
 
+# Events asked of the cloud per poll. The cloud returns the events of the whole
+# Netatmo home, a Netatmo camera's (person, vehicle, animal) included, and those
+# are dropped: with a busy camera, 20 events held few calls of the intercom.
+EVENTS_FETCHED = 50
+
+
+def intercom_events(
+    events: list[dict[str, Any]], bridge_id: str | None, modules: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Keep the events of the intercom: its bridge and the modules bridged by it.
+
+    An event without a module id is kept, as before.
+    """
+    if not bridge_id:
+        return events
+    own = {bridge_id} | {mid for mid, data in modules.items() if (data or {}).get("bridge") == bridge_id}
+    return [event for event in events if not event.get("module_id") or event.get("module_id") in own]
+
+
 def find_bridge_module(modules: list[Any]) -> tuple[Any | None, bool]:
     """Return the intercom bridge among a home's modules, and whether it is certain.
 
@@ -285,8 +304,12 @@ class BticinoIntercomCoordinator(DataUpdateCoordinator):
             # Fetch Events
             events_history_data = {}
             try:
-                events_data = await self.account.async_get_events(self.home_id, size=20)
-                events_history_data[self.home_id] = events_data.get("body", {}).get("home", {}).get("events", [])
+                events_data = await self.account.async_get_events(self.home_id, size=EVENTS_FETCHED)
+                events_history_data[self.home_id] = intercom_events(
+                    events_data.get("body", {}).get("home", {}).get("events", []),
+                    self._main_device_id,
+                    modules_data,
+                )
             except AuthError:
                 raise
             except ApiError as err:
