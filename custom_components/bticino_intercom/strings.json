@@ -83,6 +83,14 @@
           "always_muted": "Always muted"
         }
       }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Voicemail"
+      },
+      "welcome_message": {
+        "name": "Welcome message"
+      }
     }
   }
 }

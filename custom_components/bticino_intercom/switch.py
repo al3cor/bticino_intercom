@@ -13,6 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+from .bridge_config import async_bridge_config_switches
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
@@ -77,6 +78,9 @@ async def async_setup_entry(
                         duration_store=professional_studio_duration_minutes,
                     )
                 )
+
+    # Voicemail and welcome message of the intercom bridge (Classe 300 EOS).
+    entities.extend(await async_bridge_config_switches(hass, entry, coordinator))
 
     async_add_entities(entities)
 

@@ -67,6 +67,14 @@
           "always_muted": "Sempre silenzioso"
         }
       }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Segreteria"
+      },
+      "welcome_message": {
+        "name": "Messaggio di benvenuto"
+      }
     }
   }
 }

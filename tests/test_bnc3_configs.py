@@ -50,11 +50,15 @@ async def test_eos_home_gets_neither_platform(
     hass: HomeAssistant,
     mock_setup_entry_eos: MockConfigEntry,
 ) -> None:
-    """Same for a 300 EOS home, whose bridge is BNCX rather than BNC1."""
+    """Same for a 300 EOS home, whose bridge is BNCX rather than BNC1.
+
+    Its only switches are its own voicemail and welcome message (bridge_config).
+    """
     ent_reg = er.async_get(hass)
     entries = er.async_entries_for_config_entry(ent_reg, mock_setup_entry_eos.entry_id)
     domains = {entry.domain for entry in entries}
 
-    assert SWITCH_DOMAIN not in domains
+    switches = {entry.translation_key for entry in entries if entry.domain == SWITCH_DOMAIN}
+    assert switches <= {"voicemail", "welcome_message"}
     assert NUMBER_DOMAIN not in domains
     assert SELECT_DOMAIN not in domains
