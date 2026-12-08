@@ -50,6 +50,30 @@ MAX_CONSECUTIVE_TRANSIENT_ERRORS = 3
 
 _LOGGER = logging.getLogger(__name__)
 
+_MAC_ID = re.compile(r"^([0-9A-Fa-f]{2}:){5}([0-9A-Fa-f]{2})$")
+# Intercom bridges: BNC1 (Classe 100X/300X), BNCX (Classe 300 EOS), BDIY (EasyKit).
+_BRIDGE_TYPE_PREFIXES = ("BNC", "BDI")
+
+
+def find_bridge_module(modules: list[Any]) -> tuple[Any | None, bool]:
+    """Return the intercom bridge among a home's modules, and whether it is certain.
+
+    Every module whose id is a MAC address is a candidate, but a Netatmo home can
+    also hold Netatmo cameras (NOC, NACamera) with MAC ids, listed before the
+    intercom (#126, #135). The bridge is, in order: a candidate whose type is an
+    intercom bridge, then a candidate that the intercom modules name in their
+    ``bridge`` field, then the first candidate. Only the last choice is a guess.
+    """
+    candidates = [module for module in modules if _MAC_ID.match(module.id)]
+    for module in candidates:
+        if str((module.raw_data or {}).get("type", "")).startswith(_BRIDGE_TYPE_PREFIXES):
+            return module, True
+    named = {(module.raw_data or {}).get("bridge") for module in modules if not _MAC_ID.match(module.id)}
+    for module in candidates:
+        if module.id in named:
+            return module, True
+    return (candidates[0], False) if candidates else (None, False)
+
 
 class BticinoIntercomCoordinator(DataUpdateCoordinator):
     """Coordinator to handle BTicino intercom data and WebSocket."""
@@ -175,17 +199,11 @@ class BticinoIntercomCoordinator(DataUpdateCoordinator):
             selected_home_obj = self.account.homes[self.home_id]
             homes_data[self.home_id] = selected_home_obj.raw_data
 
-            # Find the main bridge module by checking if the ID is a MAC address
-            bridge_module = None
-            mac_address_pattern = re.compile(r"^([0-9A-Fa-f]{2}:){5}([0-9A-Fa-f]{2})$")
-            # LOOP 1: Populate modules_data based on topology AND find the bridge
             for module_obj in selected_home_obj.modules:
                 modules_data[module_obj.id] = module_obj.raw_data
-                # Check if the module ID matches the MAC address pattern and we haven't found the bridge yet
-                if not bridge_module and mac_address_pattern.match(module_obj.id):
-                    bridge_module = module_obj
-                    _LOGGER.debug("Found bridge module with MAC ID: %s", module_obj.id)
-                    # Do NOT break, continue populating modules_data
+            bridge_module, bridge_certain = find_bridge_module(selected_home_obj.modules)
+            if bridge_module is not None:
+                _LOGGER.debug("Found bridge module %s (certain: %s)", bridge_module.id, bridge_certain)
 
             # Carry forward modules that were known previously but are absent
             # from THIS topology response. A partial topology (e.g. after a
@@ -203,8 +221,12 @@ class BticinoIntercomCoordinator(DataUpdateCoordinator):
                     )
                     modules_data[module_id] = previous_data
                     # If the missing module is the bridge, recover it too so the
-                    # update doesn't fail on a transient partial topology.
-                    if bridge_module is None and mac_address_pattern.match(module_id):
+                    # update doesn't fail on a transient partial topology. A
+                    # guessed bridge (e.g. a Netatmo camera that is still listed)
+                    # must not replace the known bridge either.
+                    if module_id == self._main_device_id and not bridge_certain:
+                        bridge_module = None
+                    elif bridge_module is None and _MAC_ID.match(module_id):
                         self._main_device_id = module_id
 
             if not bridge_module and self._main_device_id not in modules_data:
