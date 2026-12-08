@@ -6,9 +6,21 @@
         "description": "أدخل بيانات اعتماد حساب Netatmo/BTicino ومفاتيح API.",
         "data": {
           "username": "اسم المستخدم (البريد الإلكتروني)",
-          "password": "كلمة المرور",
-          "client_id": "معرف العميل (مفتاح API)",
-          "client_secret": "المفتاح السري"
+          "password": "كلمة المرور"
+        }
+      },
+      "reauth_confirm": {
+        "title": "إعادة تسجيل الدخول إلى BTicino",
+        "description": "انتهت صلاحية بيانات {username}. أدخل كلمة المرور.",
+        "data": {
+          "password": "كلمة المرور"
+        }
+      },
+      "select_home": {
+        "title": "اختر منزل BTicino",
+        "description": "يحتوي حسابك على عدة منازل. اختر المنزل الذي تريد إضافته.",
+        "data": {
+          "home_id": "المنزل"
         }
       }
     },
@@ -18,7 +30,9 @@
       "unknown": "حدث خطأ غير معروف."
     },
     "abort": {
-      "already_configured": "تم تكوين الحساب بالفعل."
+      "already_configured": "تم تكوين الحساب بالفعل.",
+      "no_homes_found": "لم يتم العثور على منازل لهذا الحساب في BTicino.",
+      "reauth_successful": "تمت إعادة تسجيل الدخول بنجاح"
     }
   },
   "options": {
@@ -27,7 +41,10 @@
         "title": "خيارات إضاءة BTicino",
         "description": "تكوين سلوك إضاءة BTicino",
         "data": {
-          "light_as_lock": "استخدام مرحل الإضاءة كقفل (إعداد بديل)"
+          "light_as_lock": "استخدام مرحل الإضاءة كقفل (إعداد بديل)",
+          "history_enabled": "حفظ سجل المكالمات (الصور على القرص)",
+          "history_retention_days": "مدة الاحتفاظ",
+          "history_max_events": "الحد الأقصى للأحداث المحفوظة"
         }
       }
     },
@@ -44,13 +61,129 @@
         "name": "الباب الخارجي"
       },
       "internal_door": {
-         "name": "الباب الداخلي"
+        "name": "الباب الداخلي"
       }
     },
-     "binary_sensor": {
-       "call": {
-         "name": "مكالمة"
-       }
-     }
+    "binary_sensor": {
+      "call": {
+        "name": "مكالمة"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "آخر حدث"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "عدم الإزعاج",
+        "state": {
+          "ringtone_on": "الرنين مفعّل",
+          "temporarily_muted": "صامت مؤقتًا",
+          "always_muted": "صامت دائمًا"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "البريد الصوتي"
+      },
+      "welcome_message": {
+        "name": "رسالة الترحيب"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "إنتركم BTicino غير محمّل."
+    },
+    "no_entry": {
+      "message": "لا يوجد إنتركم BTicino مُعدّ."
+    },
+    "answer_eos_only": {
+      "message": "الرد على المكالمات من Home Assistant متاح فقط مع Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "توجد بالفعل مكالمة تم الرد عليها من Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "لا توجد مكالمة واردة للرد عليها."
+    },
+    "offer_not_received": {
+      "message": "لم تصل المكالمة إلى Home Assistant (في Classe 300 EOS تصل عبر FCM)."
+    },
+    "call_already_answered": {
+      "message": "تم الرد على المكالمة بالفعل."
+    },
+    "take_call_failed": {
+      "message": "تعذر استلام المكالمة: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "لم يصل عرض الإنتركم: لا يمكن الرد."
+    },
+    "media_timeout": {
+      "message": "لم تتصل جلسة الصوت/الفيديو خلال {seconds} ثانية."
+    },
+    "answer_failed": {
+      "message": "تعذر الرد على المكالمة: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "تم إنهاء المكالمة أثناء الرد."
+    },
+    "ended_before_media": {
+      "message": "انتهت المكالمة قبل اتصال الصوت/الفيديو."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} ليست كاميرا لوحة مدخل."
+    },
+    "dnd_not_accepted": {
+      "message": "لم يقبل الإنتركم تغيير وضع عدم الإزعاج: {result}"
+    },
+    "config_change_failed": {
+      "message": "تعذر تغيير {setting} على الإنتركم: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "لم يؤكد الإنتركم {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "الرد على المكالمة",
+      "description": "يرد من Home Assistant على المكالمة التي ترن. ينضم Home Assistant إلى المكالمة كمشارك حقيقي: تُحسب المكالمة كمُجاب عليها ويتوقف الرنين على الشاشة والأجهزة الأخرى. لـ Classe 300 EOS فقط، مع إعداد استقبال FCM.",
+      "fields": {
+        "entry_id": {
+          "name": "معرّف إدخال الإعداد",
+          "description": "إدخال الإعداد الذي يتم الرد له. الافتراضي هو الأول."
+        },
+        "max_duration": {
+          "name": "المدة القصوى",
+          "description": "عدد الثواني التي تُنهى بعدها المكالمة المُجاب عليها."
+        },
+        "from_view": {
+          "name": "من عرض",
+          "description": "تستدعيه بطاقة اتصل بثها للتو: يستلم الرنين فقط إذا رد عليه ذلك العرض (السماعة الخضراء في التطبيق)، وإلا لا يفعل شيئًا."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "إنهاء المكالمة",
+      "description": "ينهي المكالمة التي تم الرد عليها من Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "معرّف إدخال الإعداد",
+          "description": "إدخال الإعداد الذي تُنهى مكالمته. الافتراضي هو الأول."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "رفض المكالمة",
+      "description": "يرفض المكالمة الواردة وينهيها على جميع الأجهزة.",
+      "fields": {
+        "entry_id": {
+          "name": "معرّف إدخال الإعداد",
+          "description": "إدخال الإعداد الذي تُرفض مكالمته. الافتراضي هو الأول."
+        }
+      }
+    }
   }
 }

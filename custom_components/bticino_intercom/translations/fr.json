@@ -9,6 +9,13 @@
           "password": "Mot de passe"
         }
       },
+      "reauth_confirm": {
+        "title": "Nouvelle connexion BTicino",
+        "description": "Les identifiants de {username} ont expiré. Saisissez votre mot de passe.",
+        "data": {
+          "password": "Mot de passe"
+        }
+      },
       "select_home": {
         "title": "Sélectionner la maison BTicino",
         "description": "Plusieurs maisons ont été trouvées pour votre compte. Veuillez sélectionner la maison que vous souhaitez ajouter.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "Le compte est déjà configuré.",
-      "no_homes_found": "Aucune maison trouvée pour ce compte BTicino."
+      "no_homes_found": "Aucune maison trouvée pour ce compte BTicino.",
+      "reauth_successful": "Nouvelle connexion réussie"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "Options d'éclairage BTicino",
         "description": "Configurez le comportement de votre éclairage BTicino",
         "data": {
-          "light_as_lock": "Utiliser le relais d'éclairage comme serrure (configuration alternative)"
+          "light_as_lock": "Utiliser le relais d'éclairage comme serrure (configuration alternative)",
+          "history_enabled": "Enregistrer l'historique des appels (images sur le disque)",
+          "history_retention_days": "Durée de conservation",
+          "history_max_events": "Nombre maximal d'événements enregistrés"
         }
       }
     },
@@ -61,6 +72,117 @@
     "sensor": {
       "last_event": {
         "name": "Dernier événement"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Ne pas déranger",
+        "state": {
+          "ringtone_on": "Sonnerie activée",
+          "temporarily_muted": "Silencieux temporaire",
+          "always_muted": "Toujours silencieux"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Messagerie"
+      },
+      "welcome_message": {
+        "name": "Message d'accueil"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "L'interphone BTicino n'est pas chargé."
+    },
+    "no_entry": {
+      "message": "Aucun interphone BTicino configuré."
+    },
+    "answer_eos_only": {
+      "message": "Répondre aux appels depuis Home Assistant n'est possible qu'avec le Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Un appel est déjà pris depuis Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Aucun appel entrant auquel répondre."
+    },
+    "offer_not_received": {
+      "message": "L'appel n'est pas parvenu à Home Assistant (sur un Classe 300 EOS, il arrive par FCM)."
+    },
+    "call_already_answered": {
+      "message": "L'appel a déjà été pris."
+    },
+    "take_call_failed": {
+      "message": "Impossible de prendre l'appel : {error}"
+    },
+    "offer_not_arrived": {
+      "message": "L'offre de l'interphone n'est pas arrivée : impossible de répondre."
+    },
+    "media_timeout": {
+      "message": "La session audio/vidéo ne s'est pas connectée en {seconds} s."
+    },
+    "answer_failed": {
+      "message": "Impossible de répondre à l'appel : {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "L'appel a été raccroché pendant la réponse."
+    },
+    "ended_before_media": {
+      "message": "L'appel s'est terminé avant la connexion audio/vidéo."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} n'est pas la caméra d'une platine."
+    },
+    "dnd_not_accepted": {
+      "message": "L'interphone n'a pas accepté la modification du mode ne pas déranger : {result}"
+    },
+    "config_change_failed": {
+      "message": "Impossible de modifier {setting} sur l'interphone : {error}"
+    },
+    "config_not_confirmed": {
+      "message": "L'interphone n'a pas confirmé {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Répondre à l'appel",
+      "description": "Répond depuis Home Assistant à l'appel qui sonne. Home Assistant rejoint l'appel comme un vrai participant : l'appel compte comme pris et cesse de sonner sur le moniteur et les autres appareils. Classe 300 EOS uniquement, avec la réception FCM configurée.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de l'entrée de configuration",
+          "description": "L'entrée de configuration pour laquelle répondre. Par défaut, la première."
+        },
+        "max_duration": {
+          "name": "Durée maximale",
+          "description": "Secondes après lesquelles l'appel pris est raccroché."
+        },
+        "from_view": {
+          "name": "Depuis une vue",
+          "description": "Appelé par une carte dont le flux vient de se connecter : prend la sonnerie seulement si cette vue y a répondu (le combiné vert de l'application), sinon ne fait rien."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Raccrocher",
+      "description": "Raccroche l'appel pris depuis Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de l'entrée de configuration",
+          "description": "L'entrée de configuration dont raccrocher l'appel. Par défaut, la première."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Refuser l'appel",
+      "description": "Refuse l'appel entrant et le termine sur tous les appareils.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de l'entrée de configuration",
+          "description": "L'entrée de configuration pour laquelle refuser l'appel. Par défaut, la première."
+        }
       }
     }
   }

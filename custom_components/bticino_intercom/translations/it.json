@@ -9,6 +9,13 @@
           "password": "Password"
         }
       },
+      "reauth_confirm": {
+        "title": "Nuovo accesso a BTicino",
+        "description": "Le credenziali di {username} sono scadute. Inserisci la password.",
+        "data": {
+          "password": "Password"
+        }
+      },
       "select_home": {
         "title": "Seleziona Casa BTicino",
         "description": "Trovate più case per il tuo account. Seleziona la casa che vuoi aggiungere.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "L'account è già configurato.",
-      "no_homes_found": "Nessuna casa trovata per questo account BTicino."
+      "no_homes_found": "Nessuna casa trovata per questo account BTicino.",
+      "reauth_successful": "Nuovo accesso riuscito"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "Opzioni Luci BTicino",
         "description": "Configura il comportamento delle tue luci BTicino",
         "data": {
-          "light_as_lock": "Usa il relè dell'illuminazione come serratura (configurazione alternativa)"
+          "light_as_lock": "Usa il relè dell'illuminazione come serratura (configurazione alternativa)",
+          "history_enabled": "Salva lo storico delle chiamate (istantanee e miniature su disco)",
+          "history_retention_days": "Periodo di conservazione",
+          "history_max_events": "Numero massimo di eventi salvati"
         }
       }
     },
@@ -58,6 +69,11 @@
         "name": "Chiamata"
       }
     },
+    "sensor": {
+      "last_event": {
+        "name": "Ultimo evento"
+      }
+    },
     "select": {
       "do_not_disturb": {
         "name": "Non disturbare",
@@ -74,6 +90,99 @@
       },
       "welcome_message": {
         "name": "Messaggio di benvenuto"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Il citofono BTicino non è caricato."
+    },
+    "no_entry": {
+      "message": "Nessun citofono BTicino configurato."
+    },
+    "answer_eos_only": {
+      "message": "Rispondere alle chiamate da Home Assistant è possibile solo con la Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "C'è già una chiamata risposta da Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Non c'è nessuna chiamata in arrivo a cui rispondere."
+    },
+    "offer_not_received": {
+      "message": "La chiamata non è arrivata a Home Assistant (con la Classe 300 EOS arriva tramite FCM)."
+    },
+    "call_already_answered": {
+      "message": "La chiamata ha già avuto risposta."
+    },
+    "take_call_failed": {
+      "message": "Impossibile prendere la chiamata: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "L'offerta del citofono non è arrivata: impossibile rispondere."
+    },
+    "media_timeout": {
+      "message": "La sessione audio/video non si è collegata entro {seconds} s."
+    },
+    "answer_failed": {
+      "message": "Impossibile rispondere alla chiamata: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "La chiamata è stata chiusa mentre si rispondeva."
+    },
+    "ended_before_media": {
+      "message": "La chiamata è finita prima che si collegasse l'audio/video."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} non è la telecamera di un posto esterno."
+    },
+    "dnd_not_accepted": {
+      "message": "Il citofono non ha accettato la modifica del non disturbare: {result}"
+    },
+    "config_change_failed": {
+      "message": "Impossibile cambiare {setting} sul citofono: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "Il citofono non ha confermato {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Rispondi alla chiamata",
+      "description": "Risponde da Home Assistant alla chiamata in arrivo. Home Assistant entra nella chiamata come un vero partecipante: la chiamata risulta risposta e smette di squillare sul monitor e sugli altri dispositivi. Solo Classe 300 EOS, con la ricezione FCM configurata.",
+      "fields": {
+        "entry_id": {
+          "name": "ID della voce di configurazione",
+          "description": "La voce di configurazione per cui rispondere. Se vuoto, la prima."
+        },
+        "max_duration": {
+          "name": "Durata massima",
+          "description": "Secondi dopo i quali la chiamata risposta viene chiusa."
+        },
+        "from_view": {
+          "name": "Da una vista",
+          "description": "Usato da una scheda il cui video si è appena collegato: prende lo squillo solo se quella vista lo ha risposto (la cornetta verde dell'app), altrimenti non fa nulla."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Riaggancia",
+      "description": "Chiude la chiamata risposta da Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID della voce di configurazione",
+          "description": "La voce di configurazione di cui chiudere la chiamata. Se vuoto, la prima."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Rifiuta la chiamata",
+      "description": "Rifiuta la chiamata in arrivo, chiudendola su tutti i dispositivi.",
+      "fields": {
+        "entry_id": {
+          "name": "ID della voce di configurazione",
+          "description": "La voce di configurazione per cui rifiutare la chiamata. Se vuoto, la prima."
+        }
       }
     }
   }

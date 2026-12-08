@@ -6,9 +6,21 @@
         "description": "Netatmo/BTicinoアカウントの認証情報とAPIキーを入力してください。",
         "data": {
           "username": "ユーザー名（メールアドレス）",
-          "password": "パスワード",
-          "client_id": "クライアントID（APIキー）",
-          "client_secret": "クライアントシークレット"
+          "password": "パスワード"
+        }
+      },
+      "reauth_confirm": {
+        "title": "BTicino に再ログイン",
+        "description": "{username} の認証情報の有効期限が切れました。パスワードを入力してください。",
+        "data": {
+          "password": "パスワード"
+        }
+      },
+      "select_home": {
+        "title": "BTicino のホームを選択",
+        "description": "アカウントに複数のホームがあります。追加するホームを選んでください。",
+        "data": {
+          "home_id": "ホーム"
         }
       }
     },
@@ -18,7 +30,9 @@
       "unknown": "不明なエラーが発生しました。"
     },
     "abort": {
-      "already_configured": "アカウントは既に設定されています。"
+      "already_configured": "アカウントは既に設定されています。",
+      "no_homes_found": "この BTicino アカウントにホームが見つかりません。",
+      "reauth_successful": "再ログインに成功しました"
     }
   },
   "options": {
@@ -27,7 +41,10 @@
         "title": "BTicino照明オプション",
         "description": "BTicino照明の動作を設定",
         "data": {
-          "light_as_lock": "照明リレーをロックとして使用（代替設定）"
+          "light_as_lock": "照明リレーをロックとして使用（代替設定）",
+          "history_enabled": "通話履歴を保存する (画像をディスクに保存)",
+          "history_retention_days": "保存期間",
+          "history_max_events": "保存するイベントの最大数"
         }
       }
     },
@@ -44,13 +61,129 @@
         "name": "外部ドア"
       },
       "internal_door": {
-         "name": "内部ドア"
+        "name": "内部ドア"
       }
     },
-     "binary_sensor": {
-       "call": {
-         "name": "通話"
-       }
-     }
+    "binary_sensor": {
+      "call": {
+        "name": "通話"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "最後のイベント"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "おやすみモード",
+        "state": {
+          "ringtone_on": "着信音オン",
+          "temporarily_muted": "一時的に消音",
+          "always_muted": "常に消音"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "留守番電話"
+      },
+      "welcome_message": {
+        "name": "応答メッセージ"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "BTicino インターホンが読み込まれていません。"
+    },
+    "no_entry": {
+      "message": "BTicino インターホンが設定されていません。"
+    },
+    "answer_eos_only": {
+      "message": "Home Assistant からの応答は Classe 300 EOS でのみ利用できます。"
+    },
+    "already_answered_here": {
+      "message": "すでに Home Assistant で応答中の通話があります。"
+    },
+    "no_call_to_answer": {
+      "message": "応答できる着信はありません。"
+    },
+    "offer_not_received": {
+      "message": "着信が Home Assistant に届いていません (Classe 300 EOS では FCM で届きます)。"
+    },
+    "call_already_answered": {
+      "message": "この通話はすでに応答済みです。"
+    },
+    "take_call_failed": {
+      "message": "通話を引き継げませんでした: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "インターホンからのオファーが届いていないため、応答できません。"
+    },
+    "media_timeout": {
+      "message": "{seconds} 秒以内に音声/映像セッションが接続されませんでした。"
+    },
+    "answer_failed": {
+      "message": "通話に応答できませんでした: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "応答中に通話が切られました。"
+    },
+    "ended_before_media": {
+      "message": "音声/映像が接続される前に通話が終了しました。"
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} は玄関子機のカメラではありません。"
+    },
+    "dnd_not_accepted": {
+      "message": "インターホンがおやすみモードの変更を受け付けませんでした: {result}"
+    },
+    "config_change_failed": {
+      "message": "インターホンの {setting} を変更できませんでした: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "インターホンが {setting} = {value} を確認しませんでした。"
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "通話に応答",
+      "description": "呼び出し中の通話に Home Assistant から応答します。Home Assistant が実際の参加者として通話に入るため、通話は応答済みになり、モニターや他の端末の呼び出しが止まります。Classe 300 EOS のみ、FCM 受信の設定が必要です。",
+      "fields": {
+        "entry_id": {
+          "name": "設定エントリ ID",
+          "description": "応答する設定エントリ。省略時は最初のエントリ。"
+        },
+        "max_duration": {
+          "name": "最大時間",
+          "description": "応答した通話を切るまでの秒数。"
+        },
+        "from_view": {
+          "name": "ビューから",
+          "description": "映像がつながったばかりのカードから呼び出されます。そのビューが応答した場合 (アプリの緑の受話器) だけ呼び出しを引き継ぎ、それ以外は何もしません。"
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "通話を終了",
+      "description": "Home Assistant で応答した通話を終了します。",
+      "fields": {
+        "entry_id": {
+          "name": "設定エントリ ID",
+          "description": "通話を終了する設定エントリ。省略時は最初のエントリ。"
+        }
+      }
+    },
+    "reject_call": {
+      "name": "通話を拒否",
+      "description": "着信を拒否し、すべての端末で終了します。",
+      "fields": {
+        "entry_id": {
+          "name": "設定エントリ ID",
+          "description": "通話を拒否する設定エントリ。省略時は最初のエントリ。"
+        }
+      }
+    }
   }
 }

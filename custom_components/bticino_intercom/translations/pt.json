@@ -9,6 +9,13 @@
           "password": "Palavra-passe"
         }
       },
+      "reauth_confirm": {
+        "title": "Voltar a iniciar sessão na BTicino",
+        "description": "As credenciais de {username} expiraram. Introduza a palavra-passe.",
+        "data": {
+          "password": "Palavra-passe"
+        }
+      },
       "select_home": {
         "title": "Selecionar casa BTicino",
         "description": "Foram encontradas várias casas para a sua conta. Selecione a casa que deseja adicionar.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "A conta já está configurada.",
-      "no_homes_found": "Não foram encontradas casas para esta conta BTicino."
+      "no_homes_found": "Não foram encontradas casas para esta conta BTicino.",
+      "reauth_successful": "Novo início de sessão concluído"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "Opções de iluminação BTicino",
         "description": "Configure o comportamento da iluminação BTicino",
         "data": {
-          "light_as_lock": "Usar relé de iluminação como fechadura (configuração alternativa)"
+          "light_as_lock": "Usar relé de iluminação como fechadura (configuração alternativa)",
+          "history_enabled": "Guardar o histórico de chamadas (imagens no disco)",
+          "history_retention_days": "Período de conservação",
+          "history_max_events": "Número máximo de eventos guardados"
         }
       }
     },
@@ -61,6 +72,117 @@
     "sensor": {
       "last_event": {
         "name": "Último evento"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Não incomodar",
+        "state": {
+          "ringtone_on": "Toque ativo",
+          "temporarily_muted": "Silêncio temporário",
+          "always_muted": "Sempre em silêncio"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Correio de voz"
+      },
+      "welcome_message": {
+        "name": "Mensagem de boas-vindas"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "O intercomunicador BTicino não está carregado."
+    },
+    "no_entry": {
+      "message": "Nenhum intercomunicador BTicino configurado."
+    },
+    "answer_eos_only": {
+      "message": "Atender chamadas no Home Assistant só é possível com o Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Já há uma chamada atendida no Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Não há nenhuma chamada recebida para atender."
+    },
+    "offer_not_received": {
+      "message": "A chamada não chegou ao Home Assistant (num Classe 300 EOS chega por FCM)."
+    },
+    "call_already_answered": {
+      "message": "A chamada já foi atendida."
+    },
+    "take_call_failed": {
+      "message": "Não foi possível atender a chamada: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "A oferta do intercomunicador não chegou: não é possível atender."
+    },
+    "media_timeout": {
+      "message": "A sessão de áudio/vídeo não ligou em {seconds} s."
+    },
+    "answer_failed": {
+      "message": "Não foi possível atender a chamada: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "A chamada foi desligada durante o atendimento."
+    },
+    "ended_before_media": {
+      "message": "A chamada terminou antes de o áudio/vídeo ligar."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} não é a câmara de uma botoneira."
+    },
+    "dnd_not_accepted": {
+      "message": "O intercomunicador não aceitou a alteração de não incomodar: {result}"
+    },
+    "config_change_failed": {
+      "message": "Não foi possível alterar {setting} no intercomunicador: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "O intercomunicador não confirmou {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Atender a chamada",
+      "description": "Atende no Home Assistant a chamada que está a tocar. O Home Assistant entra na chamada como participante real: a chamada conta como atendida e deixa de tocar no monitor e nos outros dispositivos. Só Classe 300 EOS, com a receção FCM configurada.",
+      "fields": {
+        "entry_id": {
+          "name": "ID da entrada de configuração",
+          "description": "A entrada de configuração para a qual atender. Por omissão, a primeira."
+        },
+        "max_duration": {
+          "name": "Duração máxima",
+          "description": "Segundos após os quais a chamada atendida é desligada."
+        },
+        "from_view": {
+          "name": "A partir de uma vista",
+          "description": "Usado por um cartão cujo vídeo acabou de ligar: só atende o toque se essa vista o atendeu (o auscultador verde da app); caso contrário, não faz nada."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Desligar",
+      "description": "Desliga a chamada atendida no Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID da entrada de configuração",
+          "description": "A entrada de configuração cuja chamada desligar. Por omissão, a primeira."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Rejeitar a chamada",
+      "description": "Rejeita a chamada recebida e termina-a em todos os dispositivos.",
+      "fields": {
+        "entry_id": {
+          "name": "ID da entrada de configuração",
+          "description": "A entrada de configuração para a qual rejeitar a chamada. Por omissão, a primeira."
+        }
       }
     }
   }

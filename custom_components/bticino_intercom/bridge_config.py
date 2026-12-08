@@ -138,9 +138,17 @@ class BridgeConfigSwitch(CoordinatorEntity[BridgeConfigCoordinator], SwitchEntit
                 configs.home_id, configs.bridge_id, self._bridge_type, {self._key: value}
             )
         except PyBticinoException as err:
-            raise HomeAssistantError(f"Could not change {self._key} on the intercom: {err}") from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="config_change_failed",
+                translation_placeholders={"setting": self._key, "error": str(err)},
+            ) from err
         # The value read back is what counts: an automation relying on the
         # switch learns when the change did not take.
         await configs.async_refresh()
         if (configs.data or {}).get(self._key) is not value:
-            raise HomeAssistantError(f"The intercom did not confirm {self._key} = {value}")
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="config_not_confirmed",
+                translation_placeholders={"setting": self._key, "value": str(value).lower()},
+            )

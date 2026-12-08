@@ -309,7 +309,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 calling_module_id = state.attributes.get("module_id") if state else None
                 module = coordinator.data.get("modules", {}).get(calling_module_id, {})
                 if get_module_subtype(module) != SUBTYPE_EXTERNAL_UNIT:
-                    raise ServiceValidationError(f"inject_test_event: {camera} is not an entrance's camera")
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="not_an_entrance_camera",
+                        translation_placeholders={"camera": str(camera)},
+                    )
             await coordinator.async_inject_incoming_call(
                 {
                     "event_type": "incoming_call",
@@ -392,7 +396,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     def _service_entry_id(call: ServiceCall) -> str:
         entry_id = call.data.get("entry_id") or next(iter(hass.data.get(DOMAIN, {})), None)
         if not entry_id or entry_id not in hass.data.get(DOMAIN, {}):
-            raise HomeAssistantError("No BTicino intercom entry found")
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="no_entry")
         return entry_id
 
     async def _async_answer_call(call: ServiceCall) -> None:

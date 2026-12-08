@@ -64,7 +64,17 @@ _dtls_patched = False
 
 
 class CallAnswerError(Exception):
-    """The call could not be answered."""
+    """The call could not be answered.
+
+    Carries the translation key and placeholders of its message (strings.json,
+    "exceptions"), so the service can show it in the user's language.
+    """
+
+    def __init__(self, message: str, key: str, **placeholders: Any) -> None:
+        """Keep the English message for the log, and what translates it."""
+        super().__init__(message)
+        self.translation_key = key
+        self.translation_placeholders = {name: str(value) for name, value in placeholders.items()}
 
 
 # The addresses our ICE candidates may come from, while a peer gathers them.
@@ -306,29 +316,31 @@ async def async_answer_call(
             _LOGGER.debug("answer_call from a view: no ring answered by a view to take")
             return False
     if entry_data is None:
-        raise HomeAssistantError("BTicino intercom not loaded")
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="not_loaded")
     if not answering_supported(entry_data["coordinator"]):
-        raise HomeAssistantError("Answering calls from Home Assistant is supported on the Classe 300 EOS only")
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="answer_eos_only")
     if current_answerer(hass, entry_id):
-        raise HomeAssistantError("A call is already answered from Home Assistant")
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="already_answered_here")
     call = entry_data["coordinator"].active_call
     if not call or not call.get("session_id"):
-        raise HomeAssistantError("No incoming call to answer")
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="no_call_to_answer")
     if not call.get("sdp"):
-        raise HomeAssistantError(
-            "The call offer has not reached Home Assistant (for a Classe 300 EOS it comes through FCM)"
-        )
+        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="offer_not_received")
 
     # A view on the phone already has the call (the preview): take it there,
     # the media stays between the phone and the device.
     bridged = entry_data.get(BRIDGED_KEY)
     if bridged is not None and str(bridged["call"]["session_id"]) == str(call["session_id"]):
         if bridged["unmuted"]:
-            raise HomeAssistantError("The call is already answered")
+            raise HomeAssistantError(translation_domain=DOMAIN, translation_key="call_already_answered")
         try:
             await async_send_player(entry_data["signaling_client"], bridged["call"], "unmute")
         except Exception as err:
-            raise HomeAssistantError(f"Could not take the call: {err}") from err
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="take_call_failed",
+                translation_placeholders={"error": str(err)},
+            ) from err
         bridged["unmuted"] = True
         if call.get("module_id"):
             # Taken: the ring stops for the cards now, before accepted_call.
@@ -349,7 +361,11 @@ async def async_answer_call(
     try:
         await answerer.async_answer()
     except CallAnswerError as err:
-        raise HomeAssistantError(str(err)) from err
+        raise HomeAssistantError(
+            translation_domain=DOMAIN,
+            translation_key=err.translation_key,
+            translation_placeholders=err.translation_placeholders,
+        ) from err
     return True
 
 
@@ -474,33 +490,37 @@ class EosCallAnswerer:
         does not connect in time; the session is terminated in that case.
         """
         if self.state != "idle":
-            raise CallAnswerError("This call has already been answered")
+            raise CallAnswerError("This call has already been answered", "call_already_answered")
         self._stop_expiry()
         device_sdp = self.call.get("sdp")
         if not device_sdp:
-            raise CallAnswerError("The device offer has not arrived: the call cannot be answered")
+            raise CallAnswerError("The device offer has not arrived: the call cannot be answered", "offer_not_arrived")
         self.state = "answering"
         try:
             await self._async_negotiate(device_sdp)
             try:
                 await asyncio.wait_for(self._wait_connected(), timeout=CONNECT_TIMEOUT)
             except TimeoutError as err:
-                raise CallAnswerError(f"The media session did not connect within {CONNECT_TIMEOUT}s") from err
+                raise CallAnswerError(
+                    f"The media session did not connect within {CONNECT_TIMEOUT}s",
+                    "media_timeout",
+                    seconds=CONNECT_TIMEOUT,
+                ) from err
         except Exception as err:
             await self.async_hangup(reason="answer failed")
             if isinstance(err, CallAnswerError):
                 raise
-            raise CallAnswerError(f"Could not answer the call: {err}") from err
+            raise CallAnswerError(f"Could not answer the call: {err}", "answer_failed", error=err) from err
 
         if self._closed:  # hung up while the media was connecting
-            raise CallAnswerError("The call was hung up while answering")
+            raise CallAnswerError("The call was hung up while answering", "hung_up_while_answering")
         # The media alone is only the preview: this is the green handset, which
         # makes the device stop ringing and report the call as accepted.
         try:
             await self._send_player("unmute")
         except Exception as err:
             await self.async_hangup(reason="unmute failed")
-            raise CallAnswerError(f"Could not take the call: {err}") from err
+            raise CallAnswerError(f"Could not take the call: {err}", "take_call_failed", error=err) from err
         self.state = "connected"
         _LOGGER.info("Call %s answered from Home Assistant: media connected, unmuted", self.session_id)
         self._lifetime_task = self.hass.async_create_background_task(
@@ -663,7 +683,7 @@ class EosCallAnswerer:
             for task in (connected, ended):
                 task.cancel()
         if not self._connected.is_set():
-            raise CallAnswerError("The call ended before the media session connected")
+            raise CallAnswerError("The call ended before the media session connected", "ended_before_media")
 
     async def _async_lifetime(self) -> None:
         """Keep the call until it ends on either side or reaches its maximum length."""

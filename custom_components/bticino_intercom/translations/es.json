@@ -9,6 +9,13 @@
           "password": "Contraseña"
         }
       },
+      "reauth_confirm": {
+        "title": "Volver a iniciar sesión en BTicino",
+        "description": "Las credenciales de {username} han caducado. Introduce tu contraseña.",
+        "data": {
+          "password": "Contraseña"
+        }
+      },
       "select_home": {
         "title": "Seleccionar casa BTicino",
         "description": "Se encontraron múltiples casas para su cuenta. Por favor, seleccione la casa que desea añadir.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "La cuenta ya está configurada.",
-      "no_homes_found": "No se encontraron casas para esta cuenta BTicino."
+      "no_homes_found": "No se encontraron casas para esta cuenta BTicino.",
+      "reauth_successful": "Nuevo inicio de sesión correcto"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "Opciones de iluminación BTicino",
         "description": "Configure el comportamiento de su iluminación BTicino",
         "data": {
-          "light_as_lock": "Usar relé de iluminación como cerradura (configuración alternativa)"
+          "light_as_lock": "Usar relé de iluminación como cerradura (configuración alternativa)",
+          "history_enabled": "Guardar el historial de llamadas (imágenes en el disco)",
+          "history_retention_days": "Periodo de conservación",
+          "history_max_events": "Número máximo de eventos guardados"
         }
       }
     },
@@ -61,6 +72,117 @@
     "sensor": {
       "last_event": {
         "name": "Último evento"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "No molestar",
+        "state": {
+          "ringtone_on": "Tono activado",
+          "temporarily_muted": "Silencio temporal",
+          "always_muted": "Siempre en silencio"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Contestador"
+      },
+      "welcome_message": {
+        "name": "Mensaje de bienvenida"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "El videoportero BTicino no está cargado."
+    },
+    "no_entry": {
+      "message": "No hay ningún videoportero BTicino configurado."
+    },
+    "answer_eos_only": {
+      "message": "Contestar llamadas desde Home Assistant solo es posible con el Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Ya hay una llamada contestada desde Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "No hay ninguna llamada entrante que contestar."
+    },
+    "offer_not_received": {
+      "message": "La llamada no ha llegado a Home Assistant (en un Classe 300 EOS llega por FCM)."
+    },
+    "call_already_answered": {
+      "message": "La llamada ya ha sido contestada."
+    },
+    "take_call_failed": {
+      "message": "No se pudo coger la llamada: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "La oferta del videoportero no ha llegado: no se puede contestar."
+    },
+    "media_timeout": {
+      "message": "La sesión de audio/vídeo no se conectó en {seconds} s."
+    },
+    "answer_failed": {
+      "message": "No se pudo contestar la llamada: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "La llamada se colgó mientras se contestaba."
+    },
+    "ended_before_media": {
+      "message": "La llamada terminó antes de conectar el audio/vídeo."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} no es la cámara de una placa de calle."
+    },
+    "dnd_not_accepted": {
+      "message": "El videoportero no aceptó el cambio de no molestar: {result}"
+    },
+    "config_change_failed": {
+      "message": "No se pudo cambiar {setting} en el videoportero: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "El videoportero no confirmó {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Contestar la llamada",
+      "description": "Contesta desde Home Assistant la llamada que está sonando. Home Assistant entra en la llamada como un participante real: la llamada cuenta como contestada y deja de sonar en el monitor y en los demás dispositivos. Solo Classe 300 EOS, con la recepción FCM configurada.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de la entrada de configuración",
+          "description": "La entrada de configuración para la que contestar. Por defecto, la primera."
+        },
+        "max_duration": {
+          "name": "Duración máxima",
+          "description": "Segundos tras los cuales se cuelga la llamada contestada."
+        },
+        "from_view": {
+          "name": "Desde una vista",
+          "description": "Lo usa una tarjeta cuyo vídeo acaba de conectarse: coge el timbre solo si esa vista lo contestó (el auricular verde de la app); si no, no hace nada."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Colgar",
+      "description": "Cuelga la llamada contestada desde Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de la entrada de configuración",
+          "description": "La entrada de configuración cuya llamada colgar. Por defecto, la primera."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Rechazar la llamada",
+      "description": "Rechaza la llamada entrante y la termina en todos los dispositivos.",
+      "fields": {
+        "entry_id": {
+          "name": "ID de la entrada de configuración",
+          "description": "La entrada de configuración para la que rechazar la llamada. Por defecto, la primera."
+        }
       }
     }
   }

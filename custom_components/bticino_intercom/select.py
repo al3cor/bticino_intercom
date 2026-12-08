@@ -167,7 +167,11 @@ class BticinoDoNotDisturbSelect(SelectEntity):
             dnd_config=dnd_config,
         )
         if not isinstance(result, dict) or result.get("status") != "ok":
-            raise HomeAssistantError(f"The intercom did not accept the do-not-disturb change: {result}")
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="dnd_not_accepted",
+                translation_placeholders={"result": str(result)},
+            )
 
         await self.async_update()
         self.async_write_ha_state()

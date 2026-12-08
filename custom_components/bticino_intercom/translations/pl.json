@@ -9,6 +9,13 @@
           "password": "Hasło"
         }
       },
+      "reauth_confirm": {
+        "title": "Ponowne logowanie do BTicino",
+        "description": "Dane logowania {username} wygasły. Wprowadź hasło.",
+        "data": {
+          "password": "Hasło"
+        }
+      },
       "select_home": {
         "title": "Wybierz dom BTicino",
         "description": "Znaleziono wiele domów dla Twojego konta. Wybierz dom, który chcesz dodać.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "Konto jest już skonfigurowane.",
-      "no_homes_found": "Nie znaleziono domów dla tego konta BTicino."
+      "no_homes_found": "Nie znaleziono domów dla tego konta BTicino.",
+      "reauth_successful": "Ponowne logowanie powiodło się"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "Opcje oświetlenia BTicino",
         "description": "Skonfiguruj zachowanie oświetlenia BTicino",
         "data": {
-          "light_as_lock": "Użyj przekaźnika oświetlenia jako zamka (konfiguracja alternatywna)"
+          "light_as_lock": "Użyj przekaźnika oświetlenia jako zamka (konfiguracja alternatywna)",
+          "history_enabled": "Zapisuj historię połączeń (zdjęcia na dysku)",
+          "history_retention_days": "Okres przechowywania",
+          "history_max_events": "Maksymalna liczba zapisanych zdarzeń"
         }
       }
     },
@@ -61,6 +72,117 @@
     "sensor": {
       "last_event": {
         "name": "Ostatnie zdarzenie"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Nie przeszkadzać",
+        "state": {
+          "ringtone_on": "Dzwonek włączony",
+          "temporarily_muted": "Tymczasowo wyciszony",
+          "always_muted": "Zawsze wyciszony"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Poczta głosowa"
+      },
+      "welcome_message": {
+        "name": "Wiadomość powitalna"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Domofon BTicino nie jest załadowany."
+    },
+    "no_entry": {
+      "message": "Nie skonfigurowano żadnego domofonu BTicino."
+    },
+    "answer_eos_only": {
+      "message": "Odbieranie połączeń w Home Assistant jest możliwe tylko z Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Połączenie zostało już odebrane w Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Brak połączenia przychodzącego do odebrania."
+    },
+    "offer_not_received": {
+      "message": "Połączenie nie dotarło do Home Assistant (w Classe 300 EOS przychodzi przez FCM)."
+    },
+    "call_already_answered": {
+      "message": "Połączenie zostało już odebrane."
+    },
+    "take_call_failed": {
+      "message": "Nie można przejąć połączenia: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "Oferta domofonu nie dotarła: nie można odebrać."
+    },
+    "media_timeout": {
+      "message": "Sesja audio/wideo nie połączyła się w ciągu {seconds} s."
+    },
+    "answer_failed": {
+      "message": "Nie można odebrać połączenia: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "Połączenie zostało rozłączone podczas odbierania."
+    },
+    "ended_before_media": {
+      "message": "Połączenie zakończyło się przed połączeniem audio/wideo."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} nie jest kamerą panelu zewnętrznego."
+    },
+    "dnd_not_accepted": {
+      "message": "Domofon nie zaakceptował zmiany trybu nie przeszkadzać: {result}"
+    },
+    "config_change_failed": {
+      "message": "Nie można zmienić {setting} w domofonie: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "Domofon nie potwierdził {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Odbierz połączenie",
+      "description": "Odbiera dzwoniące połączenie w Home Assistant. Home Assistant dołącza do rozmowy jako prawdziwy uczestnik: połączenie liczy się jako odebrane i przestaje dzwonić na monitorze i innych urządzeniach. Tylko Classe 300 EOS, ze skonfigurowanym odbiorem FCM.",
+      "fields": {
+        "entry_id": {
+          "name": "ID wpisu konfiguracji",
+          "description": "Wpis konfiguracji, dla którego odebrać połączenie. Domyślnie pierwszy."
+        },
+        "max_duration": {
+          "name": "Maksymalny czas",
+          "description": "Liczba sekund, po której odebrane połączenie zostaje rozłączone."
+        },
+        "from_view": {
+          "name": "Z widoku",
+          "description": "Wywoływane przez kartę, której obraz właśnie się połączył: przejmuje dzwonienie tylko wtedy, gdy ten widok je odebrał (zielona słuchawka aplikacji), w przeciwnym razie nic nie robi."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Rozłącz",
+      "description": "Rozłącza połączenie odebrane w Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID wpisu konfiguracji",
+          "description": "Wpis konfiguracji, którego połączenie rozłączyć. Domyślnie pierwszy."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Odrzuć połączenie",
+      "description": "Odrzuca połączenie przychodzące i kończy je na wszystkich urządzeniach.",
+      "fields": {
+        "entry_id": {
+          "name": "ID wpisu konfiguracji",
+          "description": "Wpis konfiguracji, dla którego odrzucić połączenie. Domyślnie pierwszy."
+        }
       }
     }
   }

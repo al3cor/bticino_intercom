@@ -9,6 +9,13 @@
           "password": "Passwort"
         }
       },
+      "reauth_confirm": {
+        "title": "Erneut bei BTicino anmelden",
+        "description": "Die Zugangsdaten für {username} sind abgelaufen. Gib dein Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      },
       "select_home": {
         "title": "BTicino-Haus auswählen",
         "description": "Für Ihr Konto wurden mehrere Häuser gefunden. Bitte wählen Sie das Haus aus, das Sie hinzufügen möchten.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "Konto ist bereits konfiguriert.",
-      "no_homes_found": "Keine Häuser für dieses BTicino-Konto gefunden."
+      "no_homes_found": "Keine Häuser für dieses BTicino-Konto gefunden.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "BTicino-Beleuchtungsoptionen",
         "description": "Konfigurieren Sie das Verhalten Ihrer BTicino-Beleuchtung",
         "data": {
-          "light_as_lock": "Beleuchtungsrelais als Schloss verwenden (alternative Konfiguration)"
+          "light_as_lock": "Beleuchtungsrelais als Schloss verwenden (alternative Konfiguration)",
+          "history_enabled": "Anrufverlauf speichern (Bilder auf der Festplatte)",
+          "history_retention_days": "Aufbewahrungsdauer",
+          "history_max_events": "Maximale Anzahl gespeicherter Ereignisse"
         }
       }
     },
@@ -70,6 +81,107 @@
           "ringtone_on": "Klingelton ein",
           "temporarily_muted": "Vorübergehend lautlos",
           "always_muted": "Immer lautlos"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Anrufbeantworter"
+      },
+      "welcome_message": {
+        "name": "Begrüßungsnachricht"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Die BTicino-Sprechanlage ist nicht geladen."
+    },
+    "no_entry": {
+      "message": "Keine BTicino-Sprechanlage eingerichtet."
+    },
+    "answer_eos_only": {
+      "message": "Anrufe aus Home Assistant annehmen ist nur mit der Classe 300 EOS möglich."
+    },
+    "already_answered_here": {
+      "message": "Ein Anruf ist bereits in Home Assistant angenommen."
+    },
+    "no_call_to_answer": {
+      "message": "Es gibt keinen eingehenden Anruf zum Annehmen."
+    },
+    "offer_not_received": {
+      "message": "Der Anruf hat Home Assistant nicht erreicht (bei einer Classe 300 EOS kommt er über FCM)."
+    },
+    "call_already_answered": {
+      "message": "Der Anruf wurde bereits angenommen."
+    },
+    "take_call_failed": {
+      "message": "Der Anruf konnte nicht übernommen werden: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "Das Angebot der Sprechanlage ist nicht angekommen: der Anruf kann nicht angenommen werden."
+    },
+    "media_timeout": {
+      "message": "Die Audio/Video-Sitzung wurde nicht innerhalb von {seconds} s verbunden."
+    },
+    "answer_failed": {
+      "message": "Der Anruf konnte nicht angenommen werden: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "Der Anruf wurde während des Annehmens aufgelegt."
+    },
+    "ended_before_media": {
+      "message": "Der Anruf endete, bevor Audio/Video verbunden war."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} ist nicht die Kamera einer Türstation."
+    },
+    "dnd_not_accepted": {
+      "message": "Die Sprechanlage hat die Änderung von Nicht stören nicht angenommen: {result}"
+    },
+    "config_change_failed": {
+      "message": "{setting} konnte an der Sprechanlage nicht geändert werden: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "Die Sprechanlage hat {setting} = {value} nicht bestätigt."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Anruf annehmen",
+      "description": "Nimmt den klingelnden Anruf in Home Assistant an. Home Assistant tritt dem Anruf als echter Teilnehmer bei: Der Anruf gilt als angenommen und hört an der Innenstation und den anderen Geräten auf zu klingeln. Nur Classe 300 EOS, mit eingerichtetem FCM-Empfang.",
+      "fields": {
+        "entry_id": {
+          "name": "ID des Konfigurationseintrags",
+          "description": "Der Konfigurationseintrag, für den angenommen wird. Standard: der erste."
+        },
+        "max_duration": {
+          "name": "Maximale Dauer",
+          "description": "Sekunden, nach denen der angenommene Anruf aufgelegt wird."
+        },
+        "from_view": {
+          "name": "Aus einer Ansicht",
+          "description": "Wird von einer Karte aufgerufen, deren Stream gerade verbunden ist: übernimmt das Klingeln nur, wenn diese Ansicht es angenommen hat (der grüne Hörer der App), sonst passiert nichts."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Auflegen",
+      "description": "Legt den in Home Assistant angenommenen Anruf auf.",
+      "fields": {
+        "entry_id": {
+          "name": "ID des Konfigurationseintrags",
+          "description": "Der Konfigurationseintrag, dessen Anruf aufgelegt wird. Standard: der erste."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Anruf ablehnen",
+      "description": "Lehnt den eingehenden Anruf ab und beendet ihn auf allen Geräten.",
+      "fields": {
+        "entry_id": {
+          "name": "ID des Konfigurationseintrags",
+          "description": "Der Konfigurationseintrag, für den der Anruf abgelehnt wird. Standard: der erste."
         }
       }
     }

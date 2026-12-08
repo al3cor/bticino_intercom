@@ -6,9 +6,21 @@
         "description": "अपने Netatmo/BTicino खाता प्रमाणपत्र और API कुंजियां दर्ज करें।",
         "data": {
           "username": "उपयोगकर्ता नाम (ईमेल)",
-          "password": "पासवर्ड",
-          "client_id": "क्लाइंट आईडी (API कुंजी)",
-          "client_secret": "क्लाइंट सीक्रेट"
+          "password": "पासवर्ड"
+        }
+      },
+      "reauth_confirm": {
+        "title": "BTicino में फिर से लॉग इन करें",
+        "description": "{username} की जानकारी की अवधि समाप्त हो गई है। अपना पासवर्ड दर्ज करें।",
+        "data": {
+          "password": "पासवर्ड"
+        }
+      },
+      "select_home": {
+        "title": "BTicino घर चुनें",
+        "description": "आपके खाते में कई घर हैं। जोड़ने के लिए एक घर चुनें।",
+        "data": {
+          "home_id": "घर"
         }
       }
     },
@@ -18,7 +30,9 @@
       "unknown": "एक अज्ञात त्रुटि हुई।"
     },
     "abort": {
-      "already_configured": "खाता पहले से ही कॉन्फ़िगर किया गया है।"
+      "already_configured": "खाता पहले से ही कॉन्फ़िगर किया गया है।",
+      "no_homes_found": "इस BTicino खाते के लिए कोई घर नहीं मिला।",
+      "reauth_successful": "फिर से लॉग इन सफल रहा"
     }
   },
   "options": {
@@ -27,7 +41,10 @@
         "title": "BTicino प्रकाश विकल्प",
         "description": "अपने BTicino प्रकाश के व्यवहार को कॉन्फ़िगर करें",
         "data": {
-          "light_as_lock": "प्रकाश रिले को लॉक के रूप में उपयोग करें (वैकल्पिक सेटअप)"
+          "light_as_lock": "प्रकाश रिले को लॉक के रूप में उपयोग करें (वैकल्पिक सेटअप)",
+          "history_enabled": "कॉल इतिहास सहेजें (चित्र डिस्क पर)",
+          "history_retention_days": "सहेजने की अवधि",
+          "history_max_events": "सहेजी जाने वाली घटनाओं की अधिकतम संख्या"
         }
       }
     },
@@ -44,13 +61,129 @@
         "name": "बाहरी दरवाजा"
       },
       "internal_door": {
-         "name": "आंतरिक दरवाजा"
+        "name": "आंतरिक दरवाजा"
       }
     },
-     "binary_sensor": {
-       "call": {
-         "name": "कॉल"
-       }
-     }
+    "binary_sensor": {
+      "call": {
+        "name": "कॉल"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "पिछली घटना"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "परेशान न करें",
+        "state": {
+          "ringtone_on": "रिंगटोन चालू",
+          "temporarily_muted": "अस्थायी रूप से म्यूट",
+          "always_muted": "हमेशा म्यूट"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "वॉइसमेल"
+      },
+      "welcome_message": {
+        "name": "स्वागत संदेश"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "BTicino इंटरकॉम लोड नहीं है।"
+    },
+    "no_entry": {
+      "message": "कोई BTicino इंटरकॉम सेट नहीं है।"
+    },
+    "answer_eos_only": {
+      "message": "Home Assistant से कॉल का जवाब केवल Classe 300 EOS पर दिया जा सकता है।"
+    },
+    "already_answered_here": {
+      "message": "Home Assistant में पहले से एक कॉल का जवाब दिया जा रहा है।"
+    },
+    "no_call_to_answer": {
+      "message": "जवाब देने के लिए कोई आने वाली कॉल नहीं है।"
+    },
+    "offer_not_received": {
+      "message": "कॉल Home Assistant तक नहीं पहुँची (Classe 300 EOS पर यह FCM से आती है)।"
+    },
+    "call_already_answered": {
+      "message": "इस कॉल का पहले ही जवाब दिया जा चुका है।"
+    },
+    "take_call_failed": {
+      "message": "कॉल नहीं ली जा सकी: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "इंटरकॉम का ऑफ़र नहीं पहुँचा: जवाब नहीं दिया जा सकता।"
+    },
+    "media_timeout": {
+      "message": "ऑडियो/वीडियो सत्र {seconds} सेकंड में कनेक्ट नहीं हुआ।"
+    },
+    "answer_failed": {
+      "message": "कॉल का जवाब नहीं दिया जा सका: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "जवाब देते समय कॉल काट दी गई।"
+    },
+    "ended_before_media": {
+      "message": "ऑडियो/वीडियो कनेक्ट होने से पहले कॉल समाप्त हो गई।"
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} किसी प्रवेश पैनल का कैमरा नहीं है।"
+    },
+    "dnd_not_accepted": {
+      "message": "इंटरकॉम ने परेशान न करें का बदलाव स्वीकार नहीं किया: {result}"
+    },
+    "config_change_failed": {
+      "message": "इंटरकॉम पर {setting} नहीं बदला जा सका: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "इंटरकॉम ने {setting} = {value} की पुष्टि नहीं की।"
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "कॉल का जवाब दें",
+      "description": "बज रही कॉल का Home Assistant से जवाब देता है। Home Assistant कॉल में असली भागीदार की तरह जुड़ता है: कॉल का जवाब दिया गया माना जाता है और मॉनिटर व दूसरे डिवाइस पर घंटी बंद हो जाती है। केवल Classe 300 EOS, FCM रिसेप्शन सेट होने पर।",
+      "fields": {
+        "entry_id": {
+          "name": "कॉन्फ़िगरेशन प्रविष्टि ID",
+          "description": "जिस कॉन्फ़िगरेशन प्रविष्टि के लिए जवाब देना है। डिफ़ॉल्ट रूप से पहली।"
+        },
+        "max_duration": {
+          "name": "अधिकतम अवधि",
+          "description": "कितने सेकंड बाद जवाब दी गई कॉल काटी जाएगी।"
+        },
+        "from_view": {
+          "name": "व्यू से",
+          "description": "उस कार्ड से बुलाया जाता है जिसकी स्ट्रीम अभी कनेक्ट हुई है: घंटी तभी लेता है जब उस व्यू ने जवाब दिया हो (ऐप का हरा रिसीवर), वरना कुछ नहीं करता।"
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "कॉल काटें",
+      "description": "Home Assistant से जवाब दी गई कॉल काटता है।",
+      "fields": {
+        "entry_id": {
+          "name": "कॉन्फ़िगरेशन प्रविष्टि ID",
+          "description": "जिस कॉन्फ़िगरेशन प्रविष्टि की कॉल काटनी है। डिफ़ॉल्ट रूप से पहली।"
+        }
+      }
+    },
+    "reject_call": {
+      "name": "कॉल अस्वीकार करें",
+      "description": "आने वाली कॉल को अस्वीकार करता है और सभी डिवाइस पर समाप्त करता है।",
+      "fields": {
+        "entry_id": {
+          "name": "कॉन्फ़िगरेशन प्रविष्टि ID",
+          "description": "जिस कॉन्फ़िगरेशन प्रविष्टि के लिए कॉल अस्वीकार करनी है। डिफ़ॉल्ट रूप से पहली।"
+        }
+      }
+    }
   }
 }

@@ -241,7 +241,7 @@ async def test_other_bridges_are_left_as_they_were(hass: HomeAssistant, account:
     call_answerer.async_bridge_started(hass, "entry1", call)
     assert call_answerer.BRIDGED_KEY not in hass.data[DOMAIN]["entry1"]
     await async_answer_call(hass, "entry1", from_view=True)  # the card: silently nothing
-    with pytest.raises(HomeAssistantError, match="Classe 300 EOS only"):
+    with pytest.raises(HomeAssistantError, match="answer_eos_only"):
         await async_answer_call(hass, "entry1")
     signaling._send.assert_not_awaited()
     signaling.send_answer.assert_not_awaited()
@@ -364,18 +364,18 @@ async def test_service_helpers(hass: HomeAssistant, account: SimpleNamespace) ->
         "entry1": {"coordinator": coordinator, "account": account, "signaling_client": device},
     }
 
-    with pytest.raises(HomeAssistantError, match="No incoming call"):
+    with pytest.raises(HomeAssistantError, match="no_call_to_answer"):
         await async_answer_call(hass, "entry1")
 
     coordinator.active_call = {**_call(None), "status_only": True}
-    with pytest.raises(HomeAssistantError, match="has not reached"):
+    with pytest.raises(HomeAssistantError, match="offer_not_received"):
         await async_answer_call(hass, "entry1")
 
     coordinator.active_call = _call(await device.make_offer())
     await async_answer_call(hass, "entry1", max_duration=30)
     assert current_answerer(hass, "entry1") is hass.data[DOMAIN]["entry1"][ANSWERER_KEY]
 
-    with pytest.raises(HomeAssistantError, match="already answered"):
+    with pytest.raises(HomeAssistantError, match="already_answered_here"):
         await async_answer_call(hass, "entry1")
 
     await async_hangup_call(hass, "entry1")
@@ -478,7 +478,7 @@ async def test_answer_on_open_view_only_unmutes(hass: HomeAssistant, account: Si
     assert message["tag_id"] == "tag-1"
     assert message["device_id"] == BRIDGE_MAC
 
-    with pytest.raises(HomeAssistantError, match="already answered"):
+    with pytest.raises(HomeAssistantError, match="call_already_answered"):
         await async_answer_call(hass, "entry1")
 
     await async_hangup_call(hass, "entry1")

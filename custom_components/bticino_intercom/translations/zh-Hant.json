@@ -83,6 +83,107 @@
           "always_muted": "一律靜音"
         }
       }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "語音信箱"
+      },
+      "welcome_message": {
+        "name": "歡迎留言"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "BTicino 對講機未載入。"
+    },
+    "no_entry": {
+      "message": "尚未設定 BTicino 對講機。"
+    },
+    "answer_eos_only": {
+      "message": "僅 Classe 300 EOS 支援在 Home Assistant 中接聽來電。"
+    },
+    "already_answered_here": {
+      "message": "Home Assistant 中已有接聽中的通話。"
+    },
+    "no_call_to_answer": {
+      "message": "沒有可接聽的來電。"
+    },
+    "offer_not_received": {
+      "message": "來電未到達 Home Assistant（Classe 300 EOS 透過 FCM 傳送）。"
+    },
+    "call_already_answered": {
+      "message": "此通話已被接聽。"
+    },
+    "take_call_failed": {
+      "message": "無法接手通話：{error}"
+    },
+    "offer_not_arrived": {
+      "message": "對講機的邀請未到達：無法接聽。"
+    },
+    "media_timeout": {
+      "message": "音訊/影像工作階段未在 {seconds} 秒內連線。"
+    },
+    "answer_failed": {
+      "message": "無法接聽通話：{error}"
+    },
+    "hung_up_while_answering": {
+      "message": "接聽時通話已被掛斷。"
+    },
+    "ended_before_media": {
+      "message": "音訊/影像連線前通話已結束。"
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} 不是門口機的攝影機。"
+    },
+    "dnd_not_accepted": {
+      "message": "對講機未接受勿擾設定的變更：{result}"
+    },
+    "config_change_failed": {
+      "message": "無法變更對講機的 {setting}：{error}"
+    },
+    "config_not_confirmed": {
+      "message": "對講機未確認 {setting} = {value}。"
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "接聽來電",
+      "description": "在 Home Assistant 中接聽正在響鈴的來電。Home Assistant 以真正的參與者身分加入通話：通話視為已接聽，室內機與其他裝置停止響鈴。僅限 Classe 300 EOS，需設定 FCM 接收。",
+      "fields": {
+        "entry_id": {
+          "name": "設定項目 ID",
+          "description": "要接聽來電的設定項目。預設為第一個。"
+        },
+        "max_duration": {
+          "name": "最長時間",
+          "description": "接聽的通話在幾秒後掛斷。"
+        },
+        "from_view": {
+          "name": "來自檢視",
+          "description": "由剛連上影像的卡片呼叫：只有在該檢視已接聽時（App 中的綠色話筒）才接手響鈴，否則不執行任何動作。"
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "掛斷",
+      "description": "掛斷在 Home Assistant 中接聽的通話。",
+      "fields": {
+        "entry_id": {
+          "name": "設定項目 ID",
+          "description": "要掛斷其通話的設定項目。預設為第一個。"
+        }
+      }
+    },
+    "reject_call": {
+      "name": "拒接來電",
+      "description": "拒接來電，並在所有裝置上結束通話。",
+      "fields": {
+        "entry_id": {
+          "name": "設定項目 ID",
+          "description": "要拒接來電的設定項目。預設為第一個。"
+        }
+      }
     }
   }
 }

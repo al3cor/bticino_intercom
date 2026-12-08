@@ -38,10 +38,13 @@
   "options": {
     "step": {
       "init": {
-        "title": "BTicino Light Options",
-        "description": "Configure how your BTicino lights behave",
+        "title": "BTicino Options",
+        "description": "Configure how your BTicino integration behaves",
         "data": {
-          "light_as_lock": "Use light relay as door lock (Spanish installation method)"
+          "light_as_lock": "Use light relay as door lock (Spanish installation method)",
+          "history_enabled": "Save call history (snapshots + vignettes on disk)",
+          "history_retention_days": "Retention period",
+          "history_max_events": "Maximum number of stored events"
         }
       }
     },
@@ -87,6 +90,99 @@
       },
       "welcome_message": {
         "name": "Welcome message"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "The BTicino intercom is not loaded."
+    },
+    "no_entry": {
+      "message": "No BTicino intercom entry found."
+    },
+    "answer_eos_only": {
+      "message": "Answering calls from Home Assistant is supported on the Classe 300 EOS only."
+    },
+    "already_answered_here": {
+      "message": "A call is already answered from Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "There is no incoming call to answer."
+    },
+    "offer_not_received": {
+      "message": "The call offer has not reached Home Assistant (on a Classe 300 EOS it comes through FCM)."
+    },
+    "call_already_answered": {
+      "message": "The call is already answered."
+    },
+    "take_call_failed": {
+      "message": "Could not take the call: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "The device offer has not arrived: the call cannot be answered."
+    },
+    "media_timeout": {
+      "message": "The media session did not connect within {seconds} s."
+    },
+    "answer_failed": {
+      "message": "Could not answer the call: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "The call was hung up while answering."
+    },
+    "ended_before_media": {
+      "message": "The call ended before the media session connected."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} is not the camera of an entrance."
+    },
+    "dnd_not_accepted": {
+      "message": "The intercom did not accept the do-not-disturb change: {result}"
+    },
+    "config_change_failed": {
+      "message": "Could not change {setting} on the intercom: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "The intercom did not confirm {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Answer call",
+      "description": "Answers the ringing call from Home Assistant. Home Assistant joins the call as a real peer, so the call counts as answered and stops ringing on the indoor monitor and on the other devices. Classe 300 EOS only, with the FCM offer set up.",
+      "fields": {
+        "entry_id": {
+          "name": "Config entry ID",
+          "description": "The config entry to answer the call for. Defaults to the first entry."
+        },
+        "max_duration": {
+          "name": "Maximum duration",
+          "description": "Seconds after which the answered call is hung up."
+        },
+        "from_view": {
+          "name": "From a view",
+          "description": "Called by a card whose stream just connected: takes the ring only if that view answered it (the app's green handset), otherwise does nothing."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Hang up call",
+      "description": "Hangs up the call answered from Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "Config entry ID",
+          "description": "The config entry whose call to hang up. Defaults to the first entry."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Reject call",
+      "description": "Rejects the active incoming call, ending it on all devices.",
+      "fields": {
+        "entry_id": {
+          "name": "Config entry ID",
+          "description": "The config entry to reject the call for. Defaults to the first entry."
+        }
       }
     }
   }

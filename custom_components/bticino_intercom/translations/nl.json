@@ -9,6 +9,13 @@
           "password": "Wachtwoord"
         }
       },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden bij BTicino",
+        "description": "De gegevens van {username} zijn verlopen. Voer je wachtwoord in.",
+        "data": {
+          "password": "Wachtwoord"
+        }
+      },
       "select_home": {
         "title": "BTicino-huis selecteren",
         "description": "Er zijn meerdere huizen gevonden voor uw account. Selecteer het huis dat u wilt toevoegen.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "Account is al geconfigureerd.",
-      "no_homes_found": "Geen huizen gevonden voor dit BTicino-account."
+      "no_homes_found": "Geen huizen gevonden voor dit BTicino-account.",
+      "reauth_successful": "Opnieuw aanmelden gelukt"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "BTicino-verlichtingsopties",
         "description": "Configureer het gedrag van uw BTicino-verlichting",
         "data": {
-          "light_as_lock": "Gebruik verlichtingsrelais als slot (alternatieve configuratie)"
+          "light_as_lock": "Gebruik verlichtingsrelais als slot (alternatieve configuratie)",
+          "history_enabled": "Oproepgeschiedenis bewaren (afbeeldingen op schijf)",
+          "history_retention_days": "Bewaartermijn",
+          "history_max_events": "Maximaal aantal bewaarde gebeurtenissen"
         }
       }
     },
@@ -61,6 +72,117 @@
     "sensor": {
       "last_event": {
         "name": "Laatste gebeurtenis"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Niet storen",
+        "state": {
+          "ringtone_on": "Beltoon aan",
+          "temporarily_muted": "Tijdelijk stil",
+          "always_muted": "Altijd stil"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Voicemail"
+      },
+      "welcome_message": {
+        "name": "Welkomstbericht"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "De BTicino-intercom is niet geladen."
+    },
+    "no_entry": {
+      "message": "Geen BTicino-intercom ingesteld."
+    },
+    "answer_eos_only": {
+      "message": "Oproepen opnemen vanuit Home Assistant kan alleen met de Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Er is al een oproep opgenomen vanuit Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Er is geen inkomende oproep om op te nemen."
+    },
+    "offer_not_received": {
+      "message": "De oproep heeft Home Assistant niet bereikt (bij een Classe 300 EOS komt hij via FCM)."
+    },
+    "call_already_answered": {
+      "message": "De oproep is al opgenomen."
+    },
+    "take_call_failed": {
+      "message": "Kan de oproep niet overnemen: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "Het aanbod van de intercom is niet aangekomen: opnemen is niet mogelijk."
+    },
+    "media_timeout": {
+      "message": "De audio/video-sessie is niet binnen {seconds} s verbonden."
+    },
+    "answer_failed": {
+      "message": "Kan de oproep niet opnemen: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "De oproep werd opgehangen tijdens het opnemen."
+    },
+    "ended_before_media": {
+      "message": "De oproep eindigde voordat audio/video verbonden was."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} is niet de camera van een buitenpost."
+    },
+    "dnd_not_accepted": {
+      "message": "De intercom heeft de wijziging van niet storen niet geaccepteerd: {result}"
+    },
+    "config_change_failed": {
+      "message": "Kan {setting} op de intercom niet wijzigen: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "De intercom heeft {setting} = {value} niet bevestigd."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Oproep opnemen",
+      "description": "Neemt de rinkelende oproep op vanuit Home Assistant. Home Assistant neemt als echte deelnemer deel aan het gesprek: de oproep telt als opgenomen en houdt op met rinkelen op de binnenpost en de andere apparaten. Alleen Classe 300 EOS, met FCM-ontvangst ingesteld.",
+      "fields": {
+        "entry_id": {
+          "name": "ID van de configuratie-invoer",
+          "description": "De configuratie-invoer waarvoor wordt opgenomen. Standaard de eerste."
+        },
+        "max_duration": {
+          "name": "Maximale duur",
+          "description": "Seconden waarna de opgenomen oproep wordt opgehangen."
+        },
+        "from_view": {
+          "name": "Vanuit een weergave",
+          "description": "Aangeroepen door een kaart waarvan de stream net verbonden is: neemt het gerinkel alleen over als die weergave het heeft opgenomen (de groene hoorn van de app), anders gebeurt er niets."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Ophangen",
+      "description": "Hangt de vanuit Home Assistant opgenomen oproep op.",
+      "fields": {
+        "entry_id": {
+          "name": "ID van de configuratie-invoer",
+          "description": "De configuratie-invoer waarvan de oproep wordt opgehangen. Standaard de eerste."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Oproep weigeren",
+      "description": "Weigert de inkomende oproep en beëindigt hem op alle apparaten.",
+      "fields": {
+        "entry_id": {
+          "name": "ID van de configuratie-invoer",
+          "description": "De configuratie-invoer waarvoor de oproep wordt geweigerd. Standaard de eerste."
+        }
       }
     }
   }

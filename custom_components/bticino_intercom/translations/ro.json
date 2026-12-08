@@ -9,6 +9,13 @@
           "password": "Parolă"
         }
       },
+      "reauth_confirm": {
+        "title": "Reautentificare BTicino",
+        "description": "Datele de autentificare pentru {username} au expirat. Introdu parola.",
+        "data": {
+          "password": "Parolă"
+        }
+      },
       "select_home": {
         "title": "Selectați casa BTicino",
         "description": "Au fost găsite mai multe case pentru contul dvs. Vă rugăm să selectați casa pe care doriți să o adăugați.",
@@ -24,7 +31,8 @@
     },
     "abort": {
       "already_configured": "Contul este deja configurat.",
-      "no_homes_found": "Nu au fost găsite case pentru acest cont BTicino."
+      "no_homes_found": "Nu au fost găsite case pentru acest cont BTicino.",
+      "reauth_successful": "Reautentificare reușită"
     }
   },
   "options": {
@@ -33,7 +41,10 @@
         "title": "Opțiuni iluminare BTicino",
         "description": "Configurați comportamentul iluminării BTicino",
         "data": {
-          "light_as_lock": "Utilizați releul de iluminat ca încuietoare (configurație alternativă)"
+          "light_as_lock": "Utilizați releul de iluminat ca încuietoare (configurație alternativă)",
+          "history_enabled": "Salvează istoricul apelurilor (imagini pe disc)",
+          "history_retention_days": "Perioada de păstrare",
+          "history_max_events": "Numărul maxim de evenimente salvate"
         }
       }
     },
@@ -61,6 +72,117 @@
     "sensor": {
       "last_event": {
         "name": "Ultimul eveniment"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Nu deranja",
+        "state": {
+          "ringtone_on": "Sonerie activă",
+          "temporarily_muted": "Silențios temporar",
+          "always_muted": "Mereu silențios"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Mesagerie vocală"
+      },
+      "welcome_message": {
+        "name": "Mesaj de bun venit"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Interfonul BTicino nu este încărcat."
+    },
+    "no_entry": {
+      "message": "Niciun interfon BTicino configurat."
+    },
+    "answer_eos_only": {
+      "message": "Răspunsul la apeluri din Home Assistant este posibil doar cu Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Un apel a fost deja preluat din Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Nu există niciun apel primit la care să răspunzi."
+    },
+    "offer_not_received": {
+      "message": "Apelul nu a ajuns la Home Assistant (la Classe 300 EOS vine prin FCM)."
+    },
+    "call_already_answered": {
+      "message": "Apelul a fost deja preluat."
+    },
+    "take_call_failed": {
+      "message": "Apelul nu a putut fi preluat: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "Oferta interfonului nu a sosit: nu se poate răspunde."
+    },
+    "media_timeout": {
+      "message": "Sesiunea audio/video nu s-a conectat în {seconds} s."
+    },
+    "answer_failed": {
+      "message": "Nu s-a putut răspunde la apel: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "Apelul a fost închis în timpul preluării."
+    },
+    "ended_before_media": {
+      "message": "Apelul s-a încheiat înainte de conectarea audio/video."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} nu este camera unui post exterior."
+    },
+    "dnd_not_accepted": {
+      "message": "Interfonul nu a acceptat schimbarea modului nu deranja: {result}"
+    },
+    "config_change_failed": {
+      "message": "Nu s-a putut schimba {setting} pe interfon: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "Interfonul nu a confirmat {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Răspunde la apel",
+      "description": "Răspunde din Home Assistant la apelul care sună. Home Assistant intră în apel ca participant real: apelul contează ca preluat și nu mai sună pe monitor și pe celelalte dispozitive. Doar Classe 300 EOS, cu recepția FCM configurată.",
+      "fields": {
+        "entry_id": {
+          "name": "ID-ul intrării de configurare",
+          "description": "Intrarea de configurare pentru care se răspunde. Implicit, prima."
+        },
+        "max_duration": {
+          "name": "Durată maximă",
+          "description": "Secunde după care apelul preluat este închis."
+        },
+        "from_view": {
+          "name": "Dintr-o vizualizare",
+          "description": "Apelat de un card al cărui flux tocmai s-a conectat: preia apelul doar dacă acea vizualizare a răspuns (receptorul verde al aplicației), altfel nu face nimic."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Închide",
+      "description": "Închide apelul preluat din Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID-ul intrării de configurare",
+          "description": "Intrarea de configurare al cărei apel se închide. Implicit, prima."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Respinge apelul",
+      "description": "Respinge apelul primit și îl încheie pe toate dispozitivele.",
+      "fields": {
+        "entry_id": {
+          "name": "ID-ul intrării de configurare",
+          "description": "Intrarea de configurare pentru care se respinge apelul. Implicit, prima."
+        }
       }
     }
   }

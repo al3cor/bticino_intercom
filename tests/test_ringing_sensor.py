@@ -266,7 +266,7 @@ async def test_test_ring_needs_an_entrance_camera(hass, test_ring):
     _, module_entity = test_ring
     lock = module_entity("lock", DOORLOCK_ID)
     # ServiceNotFound is a ServiceValidationError too: match the message.
-    with pytest.raises(ServiceValidationError, match="is not an entrance"):
+    with pytest.raises(ServiceValidationError, match="is not the camera of an entrance"):
         await hass.services.async_call(DOMAIN, "inject_test_event", {"camera": lock}, blocking=True)
 
 

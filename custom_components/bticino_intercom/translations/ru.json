@@ -6,9 +6,21 @@
         "description": "Введите учетные данные вашего аккаунта Netatmo/BTicino и ключи API.",
         "data": {
           "username": "Имя пользователя (Email)",
-          "password": "Пароль",
-          "client_id": "ID клиента (Ключ API)",
-          "client_secret": "Секретный ключ"
+          "password": "Пароль"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Повторный вход в BTicino",
+        "description": "Срок действия данных для {username} истёк. Введите пароль.",
+        "data": {
+          "password": "Пароль"
+        }
+      },
+      "select_home": {
+        "title": "Выбор дома BTicino",
+        "description": "В учётной записи несколько домов. Выберите тот, который нужно добавить.",
+        "data": {
+          "home_id": "Дом"
         }
       }
     },
@@ -18,7 +30,9 @@
       "unknown": "Произошла неизвестная ошибка."
     },
     "abort": {
-      "already_configured": "Аккаунт уже настроен."
+      "already_configured": "Аккаунт уже настроен.",
+      "no_homes_found": "Для этой учётной записи BTicino не найдено ни одного дома.",
+      "reauth_successful": "Повторный вход выполнен"
     }
   },
   "options": {
@@ -27,7 +41,10 @@
         "title": "Параметры освещения BTicino",
         "description": "Настройка поведения освещения BTicino",
         "data": {
-          "light_as_lock": "Использовать реле освещения как замок (альтернативная настройка)"
+          "light_as_lock": "Использовать реле освещения как замок (альтернативная настройка)",
+          "history_enabled": "Сохранять историю вызовов (изображения на диске)",
+          "history_retention_days": "Срок хранения",
+          "history_max_events": "Максимум сохранённых событий"
         }
       }
     },
@@ -44,13 +61,129 @@
         "name": "Внешняя дверь"
       },
       "internal_door": {
-         "name": "Внутренняя дверь"
+        "name": "Внутренняя дверь"
       }
     },
-     "binary_sensor": {
-       "call": {
-         "name": "Звонок"
-       }
-     }
+    "binary_sensor": {
+      "call": {
+        "name": "Звонок"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "Последнее событие"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "Не беспокоить",
+        "state": {
+          "ringtone_on": "Звонок включён",
+          "temporarily_muted": "Временно без звука",
+          "always_muted": "Всегда без звука"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "Автоответчик"
+      },
+      "welcome_message": {
+        "name": "Приветственное сообщение"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "Домофон BTicino не загружен."
+    },
+    "no_entry": {
+      "message": "Домофон BTicino не настроен."
+    },
+    "answer_eos_only": {
+      "message": "Отвечать на вызовы из Home Assistant можно только с Classe 300 EOS."
+    },
+    "already_answered_here": {
+      "message": "Вызов уже принят в Home Assistant."
+    },
+    "no_call_to_answer": {
+      "message": "Нет входящего вызова, на который можно ответить."
+    },
+    "offer_not_received": {
+      "message": "Вызов не дошёл до Home Assistant (на Classe 300 EOS он приходит через FCM)."
+    },
+    "call_already_answered": {
+      "message": "На вызов уже ответили."
+    },
+    "take_call_failed": {
+      "message": "Не удалось принять вызов: {error}"
+    },
+    "offer_not_arrived": {
+      "message": "Предложение домофона не пришло: ответить невозможно."
+    },
+    "media_timeout": {
+      "message": "Аудио/видеосеанс не подключился за {seconds} с."
+    },
+    "answer_failed": {
+      "message": "Не удалось ответить на вызов: {error}"
+    },
+    "hung_up_while_answering": {
+      "message": "Вызов был завершён во время ответа."
+    },
+    "ended_before_media": {
+      "message": "Вызов завершился до подключения аудио/видео."
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} не является камерой вызывной панели."
+    },
+    "dnd_not_accepted": {
+      "message": "Домофон не принял изменение режима «Не беспокоить»: {result}"
+    },
+    "config_change_failed": {
+      "message": "Не удалось изменить {setting} на домофоне: {error}"
+    },
+    "config_not_confirmed": {
+      "message": "Домофон не подтвердил {setting} = {value}."
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "Ответить на вызов",
+      "description": "Отвечает на звонящий вызов из Home Assistant. Home Assistant входит в вызов как настоящий участник: вызов считается принятым и перестаёт звонить на мониторе и других устройствах. Только Classe 300 EOS с настроенным приёмом FCM.",
+      "fields": {
+        "entry_id": {
+          "name": "ID записи конфигурации",
+          "description": "Запись конфигурации, для которой нужно ответить. По умолчанию первая."
+        },
+        "max_duration": {
+          "name": "Максимальная длительность",
+          "description": "Через сколько секунд принятый вызов будет завершён."
+        },
+        "from_view": {
+          "name": "Из представления",
+          "description": "Вызывается карточкой, чей поток только что подключился: принимает звонок, только если на него ответило это представление (зелёная трубка приложения), иначе ничего не делает."
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "Завершить вызов",
+      "description": "Завершает вызов, принятый в Home Assistant.",
+      "fields": {
+        "entry_id": {
+          "name": "ID записи конфигурации",
+          "description": "Запись конфигурации, вызов которой нужно завершить. По умолчанию первая."
+        }
+      }
+    },
+    "reject_call": {
+      "name": "Отклонить вызов",
+      "description": "Отклоняет входящий вызов и завершает его на всех устройствах.",
+      "fields": {
+        "entry_id": {
+          "name": "ID записи конфигурации",
+          "description": "Запись конфигурации, для которой нужно отклонить вызов. По умолчанию первая."
+        }
+      }
+    }
   }
 }

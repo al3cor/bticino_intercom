@@ -6,9 +6,21 @@
         "description": "输入您的Netatmo/BTicino账户凭据和API密钥。",
         "data": {
           "username": "用户名（电子邮件）",
-          "password": "密码",
-          "client_id": "客户端ID（API密钥）",
-          "client_secret": "客户端密钥"
+          "password": "密码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新登录 BTicino",
+        "description": "{username} 的凭据已过期。请输入密码。",
+        "data": {
+          "password": "密码"
+        }
+      },
+      "select_home": {
+        "title": "选择 BTicino 家庭",
+        "description": "您的账户有多个家庭。请选择要添加的家庭。",
+        "data": {
+          "home_id": "家庭"
         }
       }
     },
@@ -18,7 +30,9 @@
       "unknown": "发生未知错误。"
     },
     "abort": {
-      "already_configured": "账户已配置。"
+      "already_configured": "账户已配置。",
+      "no_homes_found": "此 BTicino 账户下未找到家庭。",
+      "reauth_successful": "重新登录成功"
     }
   },
   "options": {
@@ -27,7 +41,10 @@
         "title": "BTicino照明选项",
         "description": "配置BTicino照明的行为",
         "data": {
-          "light_as_lock": "使用照明继电器作为锁（替代设置）"
+          "light_as_lock": "使用照明继电器作为锁（替代设置）",
+          "history_enabled": "保存通话记录（图片保存在磁盘上）",
+          "history_retention_days": "保留期限",
+          "history_max_events": "最多保存的事件数"
         }
       }
     },
@@ -44,13 +61,129 @@
         "name": "外门"
       },
       "internal_door": {
-         "name": "内门"
+        "name": "内门"
       }
     },
-     "binary_sensor": {
-       "call": {
-         "name": "呼叫"
-       }
-     }
+    "binary_sensor": {
+      "call": {
+        "name": "呼叫"
+      }
+    },
+    "sensor": {
+      "last_event": {
+        "name": "最近事件"
+      }
+    },
+    "select": {
+      "do_not_disturb": {
+        "name": "勿扰",
+        "state": {
+          "ringtone_on": "铃声开启",
+          "temporarily_muted": "暂时静音",
+          "always_muted": "始终静音"
+        }
+      }
+    },
+    "switch": {
+      "voicemail": {
+        "name": "语音信箱"
+      },
+      "welcome_message": {
+        "name": "欢迎留言"
+      }
+    }
+  },
+  "exceptions": {
+    "not_loaded": {
+      "message": "BTicino 对讲机未加载。"
+    },
+    "no_entry": {
+      "message": "未配置 BTicino 对讲机。"
+    },
+    "answer_eos_only": {
+      "message": "仅 Classe 300 EOS 支持在 Home Assistant 中接听呼叫。"
+    },
+    "already_answered_here": {
+      "message": "Home Assistant 中已有一个接听中的呼叫。"
+    },
+    "no_call_to_answer": {
+      "message": "没有可接听的来电。"
+    },
+    "offer_not_received": {
+      "message": "呼叫未到达 Home Assistant（Classe 300 EOS 通过 FCM 送达）。"
+    },
+    "call_already_answered": {
+      "message": "该呼叫已被接听。"
+    },
+    "take_call_failed": {
+      "message": "无法接管呼叫：{error}"
+    },
+    "offer_not_arrived": {
+      "message": "对讲机的邀约未到达：无法接听。"
+    },
+    "media_timeout": {
+      "message": "音视频会话未在 {seconds} 秒内连接。"
+    },
+    "answer_failed": {
+      "message": "无法接听呼叫：{error}"
+    },
+    "hung_up_while_answering": {
+      "message": "接听过程中呼叫已挂断。"
+    },
+    "ended_before_media": {
+      "message": "音视频连接前呼叫已结束。"
+    },
+    "not_an_entrance_camera": {
+      "message": "{camera} 不是门口机的摄像头。"
+    },
+    "dnd_not_accepted": {
+      "message": "对讲机未接受勿扰设置的更改：{result}"
+    },
+    "config_change_failed": {
+      "message": "无法更改对讲机的 {setting}：{error}"
+    },
+    "config_not_confirmed": {
+      "message": "对讲机未确认 {setting} = {value}。"
+    }
+  },
+  "services": {
+    "answer_call": {
+      "name": "接听呼叫",
+      "description": "在 Home Assistant 中接听正在响铃的呼叫。Home Assistant 作为真正的参与者加入通话：呼叫计为已接听，室内机和其他设备停止响铃。仅限 Classe 300 EOS，需配置 FCM 接收。",
+      "fields": {
+        "entry_id": {
+          "name": "配置条目 ID",
+          "description": "要接听呼叫的配置条目。默认为第一个。"
+        },
+        "max_duration": {
+          "name": "最长时长",
+          "description": "接听的呼叫在多少秒后挂断。"
+        },
+        "from_view": {
+          "name": "来自视图",
+          "description": "由刚连接上视频流的卡片调用：仅当该视图已接听时（应用中的绿色听筒）才接管响铃，否则不执行任何操作。"
+        }
+      }
+    },
+    "hangup_call": {
+      "name": "挂断",
+      "description": "挂断在 Home Assistant 中接听的呼叫。",
+      "fields": {
+        "entry_id": {
+          "name": "配置条目 ID",
+          "description": "要挂断其呼叫的配置条目。默认为第一个。"
+        }
+      }
+    },
+    "reject_call": {
+      "name": "拒绝呼叫",
+      "description": "拒绝来电，并在所有设备上结束。",
+      "fields": {
+        "entry_id": {
+          "name": "配置条目 ID",
+          "description": "要拒绝呼叫的配置条目。默认为第一个。"
+        }
+      }
+    }
   }
 }
