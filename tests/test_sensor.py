@@ -184,3 +184,23 @@ async def test_sensor_unavailable_on_coordinator_failure(
         state = hass.states.get(uptime_entity[0])
         assert state.state == "unavailable"
 
+
+def test_bridge_boot_time_ignores_the_uptime_lag_but_follows_a_reboot(coordinator) -> None:
+    """now - uptime moves by seconds at every poll; only a reboot moves the boot time."""
+    from datetime import timedelta
+
+    from freezegun import freeze_time
+
+    from custom_components.bticino_intercom.sensor import BticinoBridgeUptimeSensor
+
+    with freeze_time("2026-12-08 12:00:00"):
+        sensor = BticinoBridgeUptimeSensor(coordinator, "bridge", {"uptime": 3600})
+    first = sensor.native_value
+
+    with freeze_time("2026-12-08 12:05:03"):  # 5 min later, the cloud's uptime lags 3 s
+        sensor._update_state_from_data({"uptime": 3900})
+    assert sensor.native_value == first
+
+    with freeze_time("2026-12-08 12:10:00"):  # rebooted 60 s ago
+        sensor._update_state_from_data({"uptime": 60})
+    assert sensor.native_value - first > timedelta(minutes=10)

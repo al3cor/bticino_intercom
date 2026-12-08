@@ -1,7 +1,7 @@
 """Platform for sensor integration."""
 
 import logging
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import Any, ClassVar
 
 from homeassistant.components.sensor import (
@@ -488,6 +488,10 @@ class BticinoBridgeBaseSensor(CoordinatorEntity[BticinoIntercomCoordinator], Sen
         raise NotImplementedError()
 
 
+# A boot time computed from the uptime moves by less than this between polls.
+BOOT_TIME_TOLERANCE = timedelta(minutes=10)
+
+
 class BticinoBridgeUptimeSensor(BticinoBridgeBaseSensor):
     """Representation of the Bridge Uptime as a timestamp (boot time)."""
 
@@ -510,7 +514,13 @@ class BticinoBridgeUptimeSensor(BticinoBridgeBaseSensor):
         uptime_sec = data.get("uptime")
         if isinstance(uptime_sec, int) and uptime_sec > 0:
             boot_time = utcnow() - timedelta(seconds=uptime_sec)
-            self._attr_native_value = boot_time
+            previous = getattr(self, "_attr_native_value", None)
+            # The cloud's uptime lags behind the clock, so now - uptime moves by a
+            # few seconds at every poll: each move was a state change, written to
+            # the recorder and the logbook every 5 minutes. A reboot moves the
+            # boot time by far more than BOOT_TIME_TOLERANCE.
+            if not isinstance(previous, datetime) or abs(boot_time - previous) > BOOT_TIME_TOLERANCE:
+                self._attr_native_value = boot_time
         else:
             self._attr_native_value = None
         attrs = {"uptime_readable": format_uptime_readable(uptime_sec)}
