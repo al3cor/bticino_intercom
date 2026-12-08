@@ -65,3 +65,14 @@ async def test_cleanup_skipped_when_no_entities_created(
     cleanup_orphaned_entities(hass, mock_config_entry.entry_id, "lock", [])
 
     assert er.async_get(hass).async_get(registered_lock.entity_id) is not None
+
+
+def test_bridge_model_names() -> None:
+    from custom_components.bticino_intercom.utils import bridge_model_name
+
+    assert bridge_model_name("BNCX") == "Classe 300 EOS"
+    assert bridge_model_name("BNC1") == "Classe 100X"
+    assert bridge_model_name("BNC3") == "Classe 300X"
+    assert bridge_model_name("BDIY") == "EasyKit"
+    assert bridge_model_name("BNZZ") == "BNZZ", "an unknown bridge shows its code"
+    assert bridge_model_name(None) is None

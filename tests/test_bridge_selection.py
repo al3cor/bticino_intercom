@@ -176,4 +176,5 @@ async def test_bridge_device_is_the_intercom(hass: HomeAssistant, setup_eos_with
     assert BRIDGE_MAC in identifiers
     assert CAMERA_MAC not in identifiers
     bridge_device = next(device for device in devices if (DOMAIN, BRIDGE_MAC) in device.identifiers)
-    assert bridge_device.model == "BNCX"
+    assert bridge_device.model == "Classe 300 EOS"
+    assert bridge_device.model_id == "BNCX"

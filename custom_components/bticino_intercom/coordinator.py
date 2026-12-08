@@ -42,7 +42,7 @@ from .const import (
     UPDATE_INTERVAL,
 )
 from .history import EventHistoryStore
-from .utils import get_module_subtype
+from .utils import bridge_model_name, get_module_subtype
 
 # After this many consecutive transient API failures, raise UpdateFailed
 # instead of returning stale data, so entities are properly marked unavailable.
@@ -296,7 +296,8 @@ class BticinoIntercomCoordinator(DataUpdateCoordinator):
                 config_entry_id=self.entry.entry_id,
                 identifiers={(DOMAIN, self._main_device_id)},
                 manufacturer="BTicino",
-                model=bridge_raw.get("type", DEFAULT_NAME),
+                model=bridge_model_name(bridge_raw.get("type")) or DEFAULT_NAME,
+                model_id=bridge_raw.get("type"),
                 name=f"BTicino Intercom - {self.home_name}",
                 sw_version=str(bridge_raw.get("firmware_name") or bridge_raw.get("firmware_revision", "Unknown")),
             )

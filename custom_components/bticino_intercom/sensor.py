@@ -24,7 +24,7 @@ from .const import (
     EVENT_TYPE_TERMINATED,
 )
 from .coordinator import BticinoIntercomCoordinator
-from .utils import cleanup_orphaned_entities, format_timestamp_iso, format_uptime_readable
+from .utils import bridge_model_name, cleanup_orphaned_entities, format_timestamp_iso, format_uptime_readable
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -102,7 +102,8 @@ class BticinoEventSensor(CoordinatorEntity[BticinoIntercomCoordinator], SensorEn
                 identifiers={(DOMAIN, self.coordinator.main_device_id)},
                 name=device_name,
                 manufacturer="BTicino",
-                model=model,
+                model=bridge_model_name(model),
+                model_id=model,
                 sw_version=sw_version,
             )
         return None
@@ -228,7 +229,8 @@ class BticinoLastCallTimestampSensor(CoordinatorEntity[BticinoIntercomCoordinato
                 identifiers={(DOMAIN, self.coordinator.main_device_id)},
                 name=device_name,
                 manufacturer="BTicino",
-                model=model,
+                model=bridge_model_name(model),
+                model_id=model,
                 sw_version=sw_version,
             )
         return None
@@ -377,7 +379,8 @@ class BticinoCallCountSensor(CoordinatorEntity[BticinoIntercomCoordinator], Sens
             identifiers={(DOMAIN, self.coordinator.main_device_id)},
             name=device_name,
             manufacturer="BTicino",
-            model=model,
+            model=bridge_model_name(model),
+            model_id=model,
         )
 
     @callback
@@ -457,7 +460,8 @@ class BticinoBridgeBaseSensor(CoordinatorEntity[BticinoIntercomCoordinator], Sen
             identifiers={(DOMAIN, self._bridge_id)},
             name=device_name,  # Use dynamic name
             manufacturer="BTicino",
-            model=model,  # Add model if available
+            model=bridge_model_name(model),
+            model_id=model,
             sw_version=sw_version,  # Add firmware version
             # Consider adding hw_version if available and useful
         )

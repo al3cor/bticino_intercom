@@ -35,7 +35,7 @@ except ImportError:  # older releases have no native two-way audio
 from .call_answerer import async_bridge_ended, async_bridge_started, current_answerer
 from .const import ANSWER_BRIDGE_TYPES, DOMAIN, IMAGE_CACHE_SECONDS, SUBTYPE_EXTERNAL_UNIT
 from .coordinator import BticinoIntercomCoordinator
-from .utils import cleanup_orphaned_entities, format_timestamp_iso, get_module_subtype
+from .utils import bridge_model_name, cleanup_orphaned_entities, format_timestamp_iso, get_module_subtype
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -188,7 +188,8 @@ class BticinoBaseEventCamera(CoordinatorEntity[BticinoIntercomCoordinator], Came
             identifiers={(DOMAIN, self.coordinator.main_device_id)},
             name=device_name,  # Use dynamic name
             manufacturer="BTicino",
-            model=model,  # Add model if available
+            model=bridge_model_name(model),
+            model_id=model,
         )
 
     @property
@@ -420,7 +421,8 @@ class BticinoWebRTCCamera(CoordinatorEntity[BticinoIntercomCoordinator], Camera)
             identifiers={(DOMAIN, self.coordinator.main_device_id)},
             name=device_name,
             manufacturer="BTicino",
-            model=model,
+            model=bridge_model_name(model),
+            model_id=model,
         )
 
     @property

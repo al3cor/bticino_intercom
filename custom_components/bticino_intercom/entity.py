@@ -5,6 +5,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import BticinoIntercomCoordinator
+from .utils import bridge_model_name
 
 
 class BticinoEntity(CoordinatorEntity[BticinoIntercomCoordinator]):
@@ -32,5 +33,6 @@ class BticinoEntity(CoordinatorEntity[BticinoIntercomCoordinator]):
             identifiers={(DOMAIN, self.coordinator.main_device_id)},
             name=device_name,
             manufacturer="BTicino",
-            model=model,
+            model=bridge_model_name(model),
+            model_id=model,
         )

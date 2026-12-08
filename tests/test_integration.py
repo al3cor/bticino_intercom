@@ -67,7 +67,8 @@ async def test_device_registry_bridge_created(
 
     assert device is not None
     assert device.manufacturer == "BTicino"
-    assert device.model == "BNC1"
+    assert device.model == "Classe 100X"
+    assert device.model_id == "BNC1"
     assert "Test Home" in device.name
 
 

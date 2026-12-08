@@ -115,3 +115,19 @@ def cleanup_orphaned_entities(
         if reg_entry.domain == domain and reg_entry.unique_id not in current_unique_ids:
             _LOGGER.info("Removing orphaned %s entity %s (%s)", domain, reg_entry.entity_id, reg_entry.unique_id)
             ent_reg.async_remove(reg_entry.entity_id)
+
+
+# Commercial names of the intercom bridges; the code stays as the device's model_id.
+BRIDGE_MODELS = {
+    "BNC1": "Classe 100X",
+    "BNC3": "Classe 300X",
+    "BNCX": "Classe 300 EOS",
+    "BDIY": "EasyKit",
+}
+
+
+def bridge_model_name(bridge_type: str | None) -> str | None:
+    """Return the commercial name of a bridge type (BNCX -> Classe 300 EOS), or the type itself."""
+    if not bridge_type:
+        return None
+    return BRIDGE_MODELS.get(bridge_type, bridge_type)

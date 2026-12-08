@@ -26,7 +26,7 @@ from .const import (
 )
 from .coordinator import BticinoIntercomCoordinator
 from .entity import BticinoEntity
-from .utils import cleanup_orphaned_entities, format_timestamp_iso, get_module_subtype
+from .utils import bridge_model_name, cleanup_orphaned_entities, format_timestamp_iso, get_module_subtype
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -278,7 +278,8 @@ class BticinoBridgeBusySensor(CoordinatorEntity[BticinoIntercomCoordinator], Bin
             identifiers={(DOMAIN, self.coordinator.main_device_id)},
             name=device_name,
             manufacturer="BTicino",
-            model=model,
+            model=bridge_model_name(model),
+            model_id=model,
         )
 
     def _get_busy_state(self) -> bool:
