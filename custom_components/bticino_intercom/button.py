@@ -43,7 +43,7 @@ class _BticinoCallButton(ButtonEntity):
 class BticinoAnswerCallButton(_BticinoCallButton):
     """Answer the ringing call: Home Assistant joins it as a real peer."""
 
-    _attr_name = "Answer call"
+    _attr_translation_key = "answer_call"
     _attr_icon = "mdi:phone-in-talk"
 
     def __init__(self, coordinator: BticinoIntercomCoordinator) -> None:
@@ -57,7 +57,7 @@ class BticinoAnswerCallButton(_BticinoCallButton):
 class BticinoHangupCallButton(_BticinoCallButton):
     """Hang up the call answered from Home Assistant."""
 
-    _attr_name = "Hang up call"
+    _attr_translation_key = "hangup_call"
     _attr_icon = "mdi:phone-hangup"
 
     def __init__(self, coordinator: BticinoIntercomCoordinator) -> None:

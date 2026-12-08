@@ -98,10 +98,11 @@ class BticinoCallBinarySensor(BticinoEntity, BinarySensorEntity):
             if lock_name and lock_name != found_locks_data[0].get("id"):
                 entity_name = lock_name
 
-        if not entity_name or entity_name == module_id:
-            entity_name = "Call"
-
-        self._attr_name = entity_name
+        if entity_name and entity_name != module_id:
+            self._attr_name = entity_name
+        else:
+            # no name from the cloud: the translated "Call"
+            self._attr_translation_key = "call"
         self._update_state()
 
     @property
@@ -262,7 +263,7 @@ class BticinoBridgeBusySensor(CoordinatorEntity[BticinoIntercomCoordinator], Bin
         """Initialize the busy sensor."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.entry.entry_id}_bridge_busy"
-        self._attr_name = "Bridge Busy"
+        self._attr_translation_key = "bridge_busy"
         self._attr_is_on = self._get_busy_state()
 
     @property

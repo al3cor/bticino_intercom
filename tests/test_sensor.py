@@ -183,3 +183,4 @@ async def test_sensor_unavailable_on_coordinator_failure(
     if uptime_entity:
         state = hass.states.get(uptime_entity[0])
         assert state.state == "unavailable"
+

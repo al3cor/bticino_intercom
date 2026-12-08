@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "Binnendeur"
+      },
+      "lock": {
+        "name": "Slot"
+      },
+      "named_light_lock": {
+        "name": "Slot {name}"
+      },
+      "light_lock": {
+        "name": "Deurslot"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "Oproep"
+      },
+      "bridge_busy": {
+        "name": "Bridge bezet"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "Laatste gebeurtenis"
+        "name": "Type van de laatste gebeurtenis",
+        "state": {
+          "outdoor": "Beweging buiten",
+          "human": "Persoon",
+          "vehicle": "Voertuig",
+          "animal": "Dier",
+          "movement": "Beweging",
+          "incoming_call": "Inkomende oproep",
+          "missed_call": "Gemiste oproep",
+          "accepted_call": "Beantwoorde oproep",
+          "connection": "Verbinding",
+          "disconnection": "Verbinding verbroken",
+          "end_recording": "Einde van de opname"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "Laatste oproep"
+      },
+      "calls": {
+        "name": "Oproepen"
+      },
+      "bridge_last_boot": {
+        "name": "Laatste start van de bridge"
+      },
+      "bridge_wifi_strength": {
+        "name": "Wifi-signaal van de bridge"
+      },
+      "bridge_websocket_status": {
+        "name": "WebSocket-status van de bridge",
+        "state": {
+          "connected": "Verbonden",
+          "disconnected": "Niet verbonden"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "Lokaal IP-adres van de bridge"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "Welkomstbericht"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "Oproep opnemen"
+      },
+      "hangup_call": {
+        "name": "Ophangen"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "Afbeelding van de laatste gebeurtenis"
+      },
+      "call_home": {
+        "name": "Huis bellen"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Deurbel"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Licht"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "Duur van niet storen"
+      },
+      "professional_studio_duration": {
+        "name": "Duur van Professional Studio"
       }
     }
   },

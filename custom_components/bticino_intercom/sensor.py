@@ -83,7 +83,7 @@ class BticinoEventSensor(CoordinatorEntity[BticinoIntercomCoordinator], SensorEn
         """Initialize the sensor entity."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.entry.entry_id}_last_event_type"
-        self._attr_name = "Last Event Type"
+        self._attr_translation_key = "last_event"
         self._update_state()
 
     @property
@@ -208,7 +208,7 @@ class BticinoLastCallTimestampSensor(CoordinatorEntity[BticinoIntercomCoordinato
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.entry.entry_id}_last_call_timestamp"
-        self._attr_name = "Last Call Timestamp"
+        self._attr_translation_key = "last_call_timestamp"
         self._last_call_event_data = None
         self._update_state()
 
@@ -360,7 +360,7 @@ class BticinoCallCountSensor(CoordinatorEntity[BticinoIntercomCoordinator], Sens
         """Initialize the call count sensor."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{coordinator.entry.entry_id}_call_count"
-        self._attr_name = "Calls"
+        self._attr_translation_key = "calls"
         self._update_state()
 
     @property
@@ -502,7 +502,7 @@ class BticinoBridgeUptimeSensor(BticinoBridgeBaseSensor):
     ) -> None:
         """Initialize the uptime sensor."""
         self._attr_unique_id = f"{coordinator.entry.entry_id}_{bridge_id}_uptime"
-        self._attr_name = "Bridge Last Boot"
+        self._attr_translation_key = "bridge_last_boot"
         super().__init__(coordinator, bridge_id, bridge_module_data)
 
     def _update_state_from_data(self, data: dict[str, Any]) -> None:
@@ -534,7 +534,7 @@ class BticinoBridgeWifiStrengthSensor(BticinoBridgeBaseSensor):
     ) -> None:
         """Initialize the wifi strength sensor."""
         self._attr_unique_id = f"{coordinator.entry.entry_id}_{bridge_id}_wifi_strength"
-        self._attr_name = "Bridge WiFi Strength"
+        self._attr_translation_key = "bridge_wifi_strength"
         super().__init__(coordinator, bridge_id, bridge_module_data)
 
     def _update_state_from_data(self, data: dict[str, Any]) -> None:
@@ -563,7 +563,7 @@ class BticinoBridgeWebsocketStatusSensor(BticinoBridgeBaseSensor):
     ) -> None:
         """Initialize the websocket status sensor."""
         self._attr_unique_id = f"{coordinator.entry.entry_id}_{bridge_id}_websocket_status"
-        self._attr_name = "Bridge WebSocket Status"
+        self._attr_translation_key = "bridge_websocket_status"
         super().__init__(coordinator, bridge_id, bridge_module_data)
 
     def _update_state_from_data(self, data: dict[str, Any]) -> None:
@@ -589,7 +589,7 @@ class BticinoBridgeLocalIpSensor(BticinoBridgeBaseSensor):
     ) -> None:
         """Initialize the IP address sensor."""
         self._attr_unique_id = f"{coordinator.entry.entry_id}_{bridge_id}_local_ip"
-        self._attr_name = "Bridge Local IP Address"
+        self._attr_translation_key = "bridge_local_ip"
         super().__init__(coordinator, bridge_id, bridge_module_data)
 
     def _update_state_from_data(self, data: dict[str, Any]) -> None:

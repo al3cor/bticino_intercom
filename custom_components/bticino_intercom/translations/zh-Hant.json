@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "內門"
+      },
+      "lock": {
+        "name": "鎖"
+      },
+      "named_light_lock": {
+        "name": "{name} 鎖"
+      },
+      "light_lock": {
+        "name": "門鎖"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "來電"
+      },
+      "bridge_busy": {
+        "name": "橋接器忙碌"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "最近事件"
+        "name": "最近事件類型",
+        "state": {
+          "outdoor": "室外移動",
+          "human": "人員",
+          "vehicle": "車輛",
+          "animal": "動物",
+          "movement": "移動",
+          "incoming_call": "來電",
+          "missed_call": "未接來電",
+          "accepted_call": "已接來電",
+          "connection": "連線",
+          "disconnection": "中斷連線",
+          "end_recording": "錄影結束"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "最近通話"
+      },
+      "calls": {
+        "name": "通話"
+      },
+      "bridge_last_boot": {
+        "name": "橋接器上次啟動"
+      },
+      "bridge_wifi_strength": {
+        "name": "橋接器 Wi-Fi 訊號"
+      },
+      "bridge_websocket_status": {
+        "name": "橋接器 WebSocket 狀態",
+        "state": {
+          "connected": "已連線",
+          "disconnected": "已中斷"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "橋接器本機 IP 位址"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "歡迎留言"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "接聽來電"
+      },
+      "hangup_call": {
+        "name": "掛斷"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "最近事件快照"
+      },
+      "call_home": {
+        "name": "呼叫室內"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "門鈴"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "燈"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "勿擾時長"
+      },
+      "professional_studio_duration": {
+        "name": "Professional Studio 時長"
       }
     }
   },

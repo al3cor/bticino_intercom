@@ -75,7 +75,10 @@ class BticinoLock(BticinoEntity, LockEntity):
         """Initialize the lock."""
         super().__init__(coordinator, module_id)
         module_data = coordinator.data.get("modules", {}).get(module_id, {})
-        self._attr_name = module_data.get("name", "Lock")
+        if module_data.get("name"):
+            self._attr_name = module_data["name"]
+        else:
+            self._attr_translation_key = "lock"
         self._attr_unique_id = f"{coordinator.entry.entry_id}_lock_{module_id}"
         self._attr_is_locked = bool(module_data.get("lock", True))
         self._relock_canceller: Callable[[], None] | None = None
@@ -208,8 +211,11 @@ class BticinoLightAsLock(BticinoEntity, LockEntity):
         """Initialize the light as lock."""
         super().__init__(coordinator, module_id)
         module_data = coordinator.data.get("modules", {}).get(module_id, {})
-        base_name = module_data.get("name", "Door")
-        self._attr_name = f"{base_name} Lock"
+        if module_data.get("name"):
+            self._attr_translation_key = "named_light_lock"
+            self._attr_translation_placeholders = {"name": module_data["name"]}
+        else:
+            self._attr_translation_key = "light_lock"
         self._attr_unique_id = f"{coordinator.entry.entry_id}_light_as_lock_{module_id}"
         self._attr_is_locked = not bool(module_data.get("status") == "on")
         self._relock_canceller: Callable[[], None] | None = None

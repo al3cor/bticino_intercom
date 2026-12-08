@@ -332,7 +332,7 @@ class BticinoBaseEventCamera(CoordinatorEntity[BticinoIntercomCoordinator], Came
 class BticinoSnapshotCamera(BticinoBaseEventCamera):
     """Representation of the Last Event Snapshot Camera."""
 
-    _attr_name = "Last Event Snapshot"
+    _attr_translation_key = "last_event_snapshot"
 
     def __init__(self, coordinator: BticinoIntercomCoordinator) -> None:
         """Initialize the snapshot camera."""
@@ -1470,7 +1470,7 @@ class BticinoCallHomeCamera(BticinoWebRTCCamera):
     and fought it for the device's single peer slot.
     """
 
-    _attr_name = "Call Home"
+    _attr_translation_key = "call_home"
     _attr_icon = "mdi:phone-classic"
     _answer_timeout = CALL_HOME_ANSWER_TIMEOUT_SECONDS
 
@@ -1491,6 +1491,8 @@ class BticinoCallHomeCamera(BticinoWebRTCCamera):
             module_name="Call Home",
         )
         self._attr_unique_id = f"{coordinator.entry.entry_id}_call_home"
+        # the name comes from the translation, not from the module name set above
+        del self._attr_name
         self._poster: bytes | None = None
 
     async def async_camera_image(self, width: int | None = None, height: int | None = None) -> bytes | None:

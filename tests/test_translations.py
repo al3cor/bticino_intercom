@@ -72,3 +72,15 @@ def test_every_service_is_translated() -> None:
     for name, spec in services.items():
         assert name in STRINGS["services"], name
         assert set((spec or {}).get("fields", {})) == set(STRINGS["services"][name].get("fields", {})), name
+
+
+def test_no_entity_name_is_written_in_the_code() -> None:
+    """Fixed names come from strings.json (translation_key); only names from the cloud are set as they are."""
+    found = []
+    for source in COMPONENT.glob("*.py"):
+        for number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r'_attr_name\s*=\s*f?"', line) or re.search(
+                r'_attr_name\s*=\s*module_data\.get\("name", "', line
+            ):
+                found.append(f"{source.name}:{number}: {line.strip()}")
+    assert found == []

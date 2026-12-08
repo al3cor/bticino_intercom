@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "आंतरिक दरवाजा"
+      },
+      "lock": {
+        "name": "लॉक"
+      },
+      "named_light_lock": {
+        "name": "{name} लॉक"
+      },
+      "light_lock": {
+        "name": "दरवाज़े का लॉक"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "कॉल"
+      },
+      "bridge_busy": {
+        "name": "ब्रिज व्यस्त"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "पिछली घटना"
+        "name": "पिछली घटना का प्रकार",
+        "state": {
+          "outdoor": "बाहर हलचल",
+          "human": "व्यक्ति",
+          "vehicle": "वाहन",
+          "animal": "जानवर",
+          "movement": "हलचल",
+          "incoming_call": "आने वाली कॉल",
+          "missed_call": "मिस्ड कॉल",
+          "accepted_call": "जवाब दी गई कॉल",
+          "connection": "कनेक्शन",
+          "disconnection": "डिस्कनेक्शन",
+          "end_recording": "रिकॉर्डिंग समाप्त"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "पिछली कॉल"
+      },
+      "calls": {
+        "name": "कॉल"
+      },
+      "bridge_last_boot": {
+        "name": "ब्रिज का पिछला स्टार्ट"
+      },
+      "bridge_wifi_strength": {
+        "name": "ब्रिज का Wi-Fi सिग्नल"
+      },
+      "bridge_websocket_status": {
+        "name": "ब्रिज की WebSocket स्थिति",
+        "state": {
+          "connected": "कनेक्टेड",
+          "disconnected": "डिस्कनेक्टेड"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "ब्रिज का लोकल IP पता"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "स्वागत संदेश"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "कॉल का जवाब दें"
+      },
+      "hangup_call": {
+        "name": "कॉल काटें"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "पिछली घटना का स्नैपशॉट"
+      },
+      "call_home": {
+        "name": "घर को कॉल करें"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "डोरबेल"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "लाइट"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "परेशान न करें की अवधि"
+      },
+      "professional_studio_duration": {
+        "name": "Professional Studio की अवधि"
       }
     }
   },

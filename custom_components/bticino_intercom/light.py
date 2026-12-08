@@ -68,7 +68,10 @@ class BticinoLight(BticinoEntity, LightEntity):
         """Initialize the light."""
         super().__init__(coordinator, module_id)
         module_data = coordinator.data.get("modules", {}).get(module_id, {})
-        self._attr_name = module_data.get("name", "Light")
+        if module_data.get("name"):
+            self._attr_name = module_data["name"]
+        else:
+            self._attr_translation_key = "light"
         self._attr_unique_id = f"{coordinator.entry.entry_id}_light_{module_id}"
         self._attr_is_on = bool(module_data.get("status") == "on")
 

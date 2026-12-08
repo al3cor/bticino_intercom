@@ -67,7 +67,7 @@ async def test_webrtc_camera_snapshot_entities(
     states = hass.states.async_entity_ids(CAMERA_DOMAIN)
     assert len(states) == 4  # snapshot + 2 webrtc + call_home
     names = {hass.states.get(s).attributes.get("friendly_name", "") for s in states}
-    assert any("Snapshot" in n for n in names)
+    assert any("snapshot" in n.lower() for n in names)
 
 
 def _get_call_home_camera(hass):

@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "Internal Door"
+      },
+      "lock": {
+        "name": "Lock"
+      },
+      "named_light_lock": {
+        "name": "{name} lock"
+      },
+      "light_lock": {
+        "name": "Door lock"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "Call"
+      },
+      "bridge_busy": {
+        "name": "Bridge busy"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "Last Event"
+        "name": "Last event type",
+        "state": {
+          "outdoor": "Outdoor movement",
+          "human": "Person",
+          "vehicle": "Vehicle",
+          "animal": "Animal",
+          "movement": "Movement",
+          "incoming_call": "Incoming call",
+          "missed_call": "Missed call",
+          "accepted_call": "Answered call",
+          "connection": "Connection",
+          "disconnection": "Disconnection",
+          "end_recording": "End of recording"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "Last call timestamp"
+      },
+      "calls": {
+        "name": "Calls"
+      },
+      "bridge_last_boot": {
+        "name": "Bridge last boot"
+      },
+      "bridge_wifi_strength": {
+        "name": "Bridge WiFi strength"
+      },
+      "bridge_websocket_status": {
+        "name": "Bridge WebSocket status",
+        "state": {
+          "connected": "Connected",
+          "disconnected": "Disconnected"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "Bridge local IP address"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "Welcome message"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "Answer call"
+      },
+      "hangup_call": {
+        "name": "Hang up call"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "Last event snapshot"
+      },
+      "call_home": {
+        "name": "Call Home"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Doorbell"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "Do not disturb duration"
+      },
+      "professional_studio_duration": {
+        "name": "Professional Studio duration"
       }
     }
   },

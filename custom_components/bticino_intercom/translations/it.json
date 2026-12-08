@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "Porta Interna"
+      },
+      "lock": {
+        "name": "Serratura"
+      },
+      "named_light_lock": {
+        "name": "Serratura {name}"
+      },
+      "light_lock": {
+        "name": "Serratura della porta"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "Chiamata"
+      },
+      "bridge_busy": {
+        "name": "Bridge occupato"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "Ultimo evento"
+        "name": "Tipo dell'ultimo evento",
+        "state": {
+          "outdoor": "Movimento all'esterno",
+          "human": "Persona",
+          "vehicle": "Veicolo",
+          "animal": "Animale",
+          "movement": "Movimento",
+          "incoming_call": "Chiamata in arrivo",
+          "missed_call": "Chiamata persa",
+          "accepted_call": "Chiamata risposta",
+          "connection": "Connessione",
+          "disconnection": "Disconnessione",
+          "end_recording": "Fine registrazione"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "Ultima chiamata"
+      },
+      "calls": {
+        "name": "Chiamate"
+      },
+      "bridge_last_boot": {
+        "name": "Ultimo avvio del bridge"
+      },
+      "bridge_wifi_strength": {
+        "name": "Segnale Wi-Fi del bridge"
+      },
+      "bridge_websocket_status": {
+        "name": "Stato WebSocket del bridge",
+        "state": {
+          "connected": "Connesso",
+          "disconnected": "Disconnesso"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "Indirizzo IP locale del bridge"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "Messaggio di benvenuto"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "Rispondi alla chiamata"
+      },
+      "hangup_call": {
+        "name": "Riaggancia"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "Istantanea dell'ultimo evento"
+      },
+      "call_home": {
+        "name": "Chiama casa"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Campanello"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Luce"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "Durata del non disturbare"
+      },
+      "professional_studio_duration": {
+        "name": "Durata del Professional Studio"
       }
     }
   },

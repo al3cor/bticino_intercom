@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "Innentür"
+      },
+      "lock": {
+        "name": "Schloss"
+      },
+      "named_light_lock": {
+        "name": "Schloss {name}"
+      },
+      "light_lock": {
+        "name": "Türschloss"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "Anruf"
+      },
+      "bridge_busy": {
+        "name": "Bridge belegt"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "Letztes Ereignis"
+        "name": "Art des letzten Ereignisses",
+        "state": {
+          "outdoor": "Bewegung draußen",
+          "human": "Person",
+          "vehicle": "Fahrzeug",
+          "animal": "Tier",
+          "movement": "Bewegung",
+          "incoming_call": "Eingehender Anruf",
+          "missed_call": "Verpasster Anruf",
+          "accepted_call": "Angenommener Anruf",
+          "connection": "Verbindung",
+          "disconnection": "Verbindungsabbruch",
+          "end_recording": "Ende der Aufnahme"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "Letzter Anruf"
+      },
+      "calls": {
+        "name": "Anrufe"
+      },
+      "bridge_last_boot": {
+        "name": "Letzter Start der Bridge"
+      },
+      "bridge_wifi_strength": {
+        "name": "WLAN-Signal der Bridge"
+      },
+      "bridge_websocket_status": {
+        "name": "WebSocket-Status der Bridge",
+        "state": {
+          "connected": "Verbunden",
+          "disconnected": "Getrennt"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "Lokale IP-Adresse der Bridge"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "Begrüßungsnachricht"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "Anruf annehmen"
+      },
+      "hangup_call": {
+        "name": "Auflegen"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "Bild des letzten Ereignisses"
+      },
+      "call_home": {
+        "name": "Haus anrufen"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Türklingel"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Licht"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "Dauer von Nicht stören"
+      },
+      "professional_studio_duration": {
+        "name": "Dauer von Professional Studio"
       }
     }
   },

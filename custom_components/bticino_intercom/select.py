@@ -108,7 +108,8 @@ class BticinoDoNotDisturbSelect(SelectEntity):
         self._dnd_config: dict[str, Any] = {}
 
         self._attr_options = list(_MODE_BY_OPTION)
-        self._attr_name = f"{module_name} Do Not Disturb"
+        # the name is the translated "Do not disturb" on the bridge device
+        self._attr_has_entity_name = True
         self._attr_unique_id = f"{home_id}_{module_id}_dnd_mode"
         self._attr_current_option = None
 

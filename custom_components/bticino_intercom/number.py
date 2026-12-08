@@ -53,7 +53,7 @@ async def async_setup_entry(
                     home_id=home.id,
                     module_id=module.id,
                     module_type=module.type,
-                    label=f"{module.name} Do Not Disturb Duration",
+                    label="dnd_duration",
                     unique_suffix="dnd_duration",
                     duration_store=dnd_duration_minutes,
                     default_minutes=DEFAULT_DND_DURATION_MINUTES,
@@ -79,7 +79,7 @@ async def async_setup_entry(
                         home_id=home.id,
                         module_id=module.id,
                         module_type=module.type,
-                        label=f"{module.name} Professional Studio Duration",
+                        label="professional_studio_duration",
                         unique_suffix="professional_studio_duration",
                         duration_store=professional_studio_duration_minutes,
                         default_minutes=DEFAULT_PROFESSIONAL_STUDIO_DURATION_MINUTES,
@@ -123,7 +123,9 @@ class BticinoDurationNumber(NumberEntity, RestoreEntity):
         self.duration_key = f"{home_id}_{module_id}"
         self._default_minutes = default_minutes
 
-        self._attr_name = label
+        # label is the translation key of the name
+        self._attr_has_entity_name = True
+        self._attr_translation_key = label
         self._attr_unique_id = f"{home_id}_{module_id}_{unique_suffix}"
 
         self._attr_native_value = self.duration_store.get(self.duration_key, default_minutes)

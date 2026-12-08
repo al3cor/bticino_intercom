@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "Ușă interioară"
+      },
+      "lock": {
+        "name": "Încuietoare"
+      },
+      "named_light_lock": {
+        "name": "Încuietoare {name}"
+      },
+      "light_lock": {
+        "name": "Încuietoarea ușii"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "Apel"
+      },
+      "bridge_busy": {
+        "name": "Bridge ocupat"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "Ultimul eveniment"
+        "name": "Tipul ultimului eveniment",
+        "state": {
+          "outdoor": "Mișcare în exterior",
+          "human": "Persoană",
+          "vehicle": "Vehicul",
+          "animal": "Animal",
+          "movement": "Mișcare",
+          "incoming_call": "Apel primit",
+          "missed_call": "Apel pierdut",
+          "accepted_call": "Apel preluat",
+          "connection": "Conectare",
+          "disconnection": "Deconectare",
+          "end_recording": "Sfârșitul înregistrării"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "Ultimul apel"
+      },
+      "calls": {
+        "name": "Apeluri"
+      },
+      "bridge_last_boot": {
+        "name": "Ultima pornire a bridge-ului"
+      },
+      "bridge_wifi_strength": {
+        "name": "Semnalul Wi-Fi al bridge-ului"
+      },
+      "bridge_websocket_status": {
+        "name": "Starea WebSocket a bridge-ului",
+        "state": {
+          "connected": "Conectat",
+          "disconnected": "Deconectat"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "Adresa IP locală a bridge-ului"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "Mesaj de bun venit"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "Răspunde la apel"
+      },
+      "hangup_call": {
+        "name": "Închide"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "Imaginea ultimului eveniment"
+      },
+      "call_home": {
+        "name": "Apelează acasă"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Sonerie"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Lumină"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "Durata modului nu deranja"
+      },
+      "professional_studio_duration": {
+        "name": "Durata Professional Studio"
       }
     }
   },

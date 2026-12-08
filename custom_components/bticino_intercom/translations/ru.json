@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "Внутренняя дверь"
+      },
+      "lock": {
+        "name": "Замок"
+      },
+      "named_light_lock": {
+        "name": "Замок {name}"
+      },
+      "light_lock": {
+        "name": "Дверной замок"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "Звонок"
+      },
+      "bridge_busy": {
+        "name": "Мост занят"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "Последнее событие"
+        "name": "Тип последнего события",
+        "state": {
+          "outdoor": "Движение снаружи",
+          "human": "Человек",
+          "vehicle": "Транспорт",
+          "animal": "Животное",
+          "movement": "Движение",
+          "incoming_call": "Входящий вызов",
+          "missed_call": "Пропущенный вызов",
+          "accepted_call": "Принятый вызов",
+          "connection": "Подключение",
+          "disconnection": "Отключение",
+          "end_recording": "Конец записи"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "Последний вызов"
+      },
+      "calls": {
+        "name": "Вызовы"
+      },
+      "bridge_last_boot": {
+        "name": "Последний запуск моста"
+      },
+      "bridge_wifi_strength": {
+        "name": "Сигнал Wi-Fi моста"
+      },
+      "bridge_websocket_status": {
+        "name": "Состояние WebSocket моста",
+        "state": {
+          "connected": "Подключено",
+          "disconnected": "Отключено"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "Локальный IP-адрес моста"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "Приветственное сообщение"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "Ответить на вызов"
+      },
+      "hangup_call": {
+        "name": "Завершить вызов"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "Снимок последнего события"
+      },
+      "call_home": {
+        "name": "Позвонить домой"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "Дверной звонок"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Свет"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "Длительность режима «Не беспокоить»"
+      },
+      "professional_studio_duration": {
+        "name": "Длительность Professional Studio"
       }
     }
   },

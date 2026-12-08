@@ -110,7 +110,8 @@ class BticinoProfessionalStudioSwitch(SwitchEntity):
         self.duration_store = duration_store
         self.duration_key = f"{home_id}_{module_id}"
 
-        self._attr_name = f"{module_name} Professional Studio"
+        self._attr_has_entity_name = True
+        self._attr_translation_key = "professional_studio"
         self._attr_unique_id = f"{home_id}_{module_id}_professional_studio"
 
         self._attr_is_on = False

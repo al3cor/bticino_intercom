@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "内部ドア"
+      },
+      "lock": {
+        "name": "錠"
+      },
+      "named_light_lock": {
+        "name": "{name} の錠"
+      },
+      "light_lock": {
+        "name": "ドアの錠"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "通話"
+      },
+      "bridge_busy": {
+        "name": "ブリッジ使用中"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "最後のイベント"
+        "name": "最後のイベントの種類",
+        "state": {
+          "outdoor": "屋外の動き",
+          "human": "人",
+          "vehicle": "車両",
+          "animal": "動物",
+          "movement": "動き",
+          "incoming_call": "着信",
+          "missed_call": "不在着信",
+          "accepted_call": "応答した着信",
+          "connection": "接続",
+          "disconnection": "切断",
+          "end_recording": "録画終了"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "最後の通話"
+      },
+      "calls": {
+        "name": "通話"
+      },
+      "bridge_last_boot": {
+        "name": "ブリッジの最終起動"
+      },
+      "bridge_wifi_strength": {
+        "name": "ブリッジの Wi-Fi 信号"
+      },
+      "bridge_websocket_status": {
+        "name": "ブリッジの WebSocket 状態",
+        "state": {
+          "connected": "接続済み",
+          "disconnected": "切断"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "ブリッジのローカル IP アドレス"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "応答メッセージ"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "通話に応答"
+      },
+      "hangup_call": {
+        "name": "通話を終了"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "最後のイベントの画像"
+      },
+      "call_home": {
+        "name": "室内を呼び出す"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "ドアホン"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "照明"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "おやすみモードの時間"
+      },
+      "professional_studio_duration": {
+        "name": "Professional Studio の時間"
       }
     }
   },

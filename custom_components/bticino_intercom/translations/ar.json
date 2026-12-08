@@ -62,16 +62,63 @@
       },
       "internal_door": {
         "name": "الباب الداخلي"
+      },
+      "lock": {
+        "name": "القفل"
+      },
+      "named_light_lock": {
+        "name": "قفل {name}"
+      },
+      "light_lock": {
+        "name": "قفل الباب"
       }
     },
     "binary_sensor": {
       "call": {
         "name": "مكالمة"
+      },
+      "bridge_busy": {
+        "name": "الجسر مشغول"
       }
     },
     "sensor": {
       "last_event": {
-        "name": "آخر حدث"
+        "name": "نوع آخر حدث",
+        "state": {
+          "outdoor": "حركة في الخارج",
+          "human": "شخص",
+          "vehicle": "مركبة",
+          "animal": "حيوان",
+          "movement": "حركة",
+          "incoming_call": "مكالمة واردة",
+          "missed_call": "مكالمة فائتة",
+          "accepted_call": "مكالمة تم الرد عليها",
+          "connection": "اتصال",
+          "disconnection": "قطع الاتصال",
+          "end_recording": "نهاية التسجيل"
+        }
+      },
+      "last_call_timestamp": {
+        "name": "آخر مكالمة"
+      },
+      "calls": {
+        "name": "المكالمات"
+      },
+      "bridge_last_boot": {
+        "name": "آخر تشغيل للجسر"
+      },
+      "bridge_wifi_strength": {
+        "name": "إشارة Wi-Fi للجسر"
+      },
+      "bridge_websocket_status": {
+        "name": "حالة WebSocket للجسر",
+        "state": {
+          "connected": "متصل",
+          "disconnected": "غير متصل"
+        }
+      },
+      "bridge_local_ip": {
+        "name": "عنوان IP المحلي للجسر"
       }
     },
     "select": {
@@ -90,6 +137,43 @@
       },
       "welcome_message": {
         "name": "رسالة الترحيب"
+      },
+      "professional_studio": {
+        "name": "Professional Studio"
+      }
+    },
+    "button": {
+      "answer_call": {
+        "name": "الرد على المكالمة"
+      },
+      "hangup_call": {
+        "name": "إنهاء المكالمة"
+      }
+    },
+    "camera": {
+      "last_event_snapshot": {
+        "name": "لقطة آخر حدث"
+      },
+      "call_home": {
+        "name": "اتصل بالمنزل"
+      }
+    },
+    "event": {
+      "doorbell": {
+        "name": "جرس الباب"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "الإضاءة"
+      }
+    },
+    "number": {
+      "dnd_duration": {
+        "name": "مدة عدم الإزعاج"
+      },
+      "professional_studio_duration": {
+        "name": "مدة Professional Studio"
       }
     }
   },
