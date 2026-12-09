@@ -6,6 +6,23 @@
 [![GitHub Issues](https://img.shields.io/github/issues/k-the-hidden-hero/bticino_intercom)](https://github.com/k-the-hidden-hero/bticino_intercom/issues)
 [![License](https://img.shields.io/github/license/k-the-hidden-hero/bticino_intercom)](LICENSE)
 
+> [!IMPORTANT]
+> **Unofficial fork.** This is [k-the-hidden-hero/bticino_intercom](https://github.com/k-the-hidden-hero/bticino_intercom)
+> (MIT) with the Classe 300 EOS work of [fedem95](https://github.com/fedem95/bticino_intercom) (answering calls through
+> FCM, branch `eos-answer-main`), plus the changes below, tested on a Classe 300 EOS (BNCX) with a Netatmo outdoor
+> camera in the same home. All credit for the integration goes to them; the changes here are meant to be proposed
+> upstream. Branch `al3cor`; install it from HACS as a custom repository: `https://github.com/al3cor/bticino_intercom`.
+>
+> Changes on top of fedem95's `eos-answer-main`:
+> - the bridge is the intercom module, not a Netatmo camera of the same home (#126, #135);
+> - **Voicemail** and **Welcome message** switches for the Classe 300 EOS bridge (read back after each change);
+> - every text translated in the 15 languages of the integration, entity names included;
+> - the bridge's last boot no longer changes at every poll; the "last event" keeps only the intercom's events;
+> - the intercom shows its commercial name (e.g. *Classe 300 EOS*) with its code (BNCX) as model ID;
+> - `pybticino` installed from fedem95's `eos-fcm-main` branch, pinned to the tested commit (FCM is not on PyPI yet).
+>
+> The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).
+
 A Home Assistant custom integration for **BTicino Classe 100X, 300X and 300 EOS** video intercom systems, and for **BTicino/Legrand EasyKit** WiFi kits. Monitor calls, control door locks, manage staircase lights, stream live video, and talk back — all from your Home Assistant dashboard.
 
 Communicates with the BTicino/Netatmo cloud API via the [pybticino](https://github.com/k-the-hidden-hero/pybticino) library. Uses a persistent WebSocket connection for real-time call notifications and periodic polling for state synchronization.
