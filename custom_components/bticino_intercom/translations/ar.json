@@ -22,6 +22,16 @@
         "data": {
           "home_id": "المنزل"
         }
+      },
+      "init_options": {
+        "title": "خيارات BTicino",
+        "description": "اضبط طريقة عمل تكامل BTicino",
+        "data": {
+          "light_as_lock": "استخدام مرحل الإضاءة كقفل (إعداد بديل)",
+          "history_enabled": "حفظ سجل المكالمات (الصور على القرص)",
+          "history_retention_days": "مدة الاحتفاظ (أيام)",
+          "history_max_events": "الحد الأقصى للأحداث المحفوظة"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "خيارات إضاءة BTicino",
-        "description": "تكوين سلوك إضاءة BTicino",
+        "title": "خيارات BTicino",
+        "description": "اضبط طريقة عمل تكامل BTicino",
         "data": {
           "light_as_lock": "استخدام مرحل الإضاءة كقفل (إعداد بديل)",
           "history_enabled": "حفظ سجل المكالمات (الصور على القرص)",
-          "history_retention_days": "مدة الاحتفاظ",
+          "history_retention_days": "مدة الاحتفاظ (أيام)",
           "history_max_events": "الحد الأقصى للأحداث المحفوظة"
         }
       }

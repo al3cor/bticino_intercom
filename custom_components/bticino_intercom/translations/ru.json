@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Дом"
         }
+      },
+      "init_options": {
+        "title": "Параметры BTicino",
+        "description": "Настройте работу интеграции BTicino",
+        "data": {
+          "light_as_lock": "Использовать реле освещения как замок (альтернативная настройка)",
+          "history_enabled": "Сохранять историю вызовов (изображения на диске)",
+          "history_retention_days": "Срок хранения (дней)",
+          "history_max_events": "Максимум сохранённых событий"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "Параметры освещения BTicino",
-        "description": "Настройка поведения освещения BTicino",
+        "title": "Параметры BTicino",
+        "description": "Настройте работу интеграции BTicino",
         "data": {
           "light_as_lock": "Использовать реле освещения как замок (альтернативная настройка)",
           "history_enabled": "Сохранять историю вызовов (изображения на диске)",
-          "history_retention_days": "Срок хранения",
+          "history_retention_days": "Срок хранения (дней)",
           "history_max_events": "Максимум сохранённых событий"
         }
       }

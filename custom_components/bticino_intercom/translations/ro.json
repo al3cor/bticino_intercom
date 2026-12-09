@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Casă"
         }
+      },
+      "init_options": {
+        "title": "Opțiuni BTicino",
+        "description": "Configurează comportamentul integrării BTicino",
+        "data": {
+          "light_as_lock": "Utilizați releul de iluminat ca încuietoare (configurație alternativă)",
+          "history_enabled": "Salvează istoricul apelurilor (imagini pe disc)",
+          "history_retention_days": "Perioada de păstrare (zile)",
+          "history_max_events": "Numărul maxim de evenimente salvate"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "Opțiuni iluminare BTicino",
-        "description": "Configurați comportamentul iluminării BTicino",
+        "title": "Opțiuni BTicino",
+        "description": "Configurează comportamentul integrării BTicino",
         "data": {
           "light_as_lock": "Utilizați releul de iluminat ca încuietoare (configurație alternativă)",
           "history_enabled": "Salvează istoricul apelurilor (imagini pe disc)",
-          "history_retention_days": "Perioada de păstrare",
+          "history_retention_days": "Perioada de păstrare (zile)",
           "history_max_events": "Numărul maxim de evenimente salvate"
         }
       }

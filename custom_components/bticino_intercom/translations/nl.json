@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Huis"
         }
+      },
+      "init_options": {
+        "title": "BTicino-opties",
+        "description": "Stel in hoe de BTicino-integratie werkt",
+        "data": {
+          "light_as_lock": "Gebruik verlichtingsrelais als slot (alternatieve configuratie)",
+          "history_enabled": "Oproepgeschiedenis bewaren (afbeeldingen op schijf)",
+          "history_retention_days": "Bewaartermijn (dagen)",
+          "history_max_events": "Maximaal aantal bewaarde gebeurtenissen"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "BTicino-verlichtingsopties",
-        "description": "Configureer het gedrag van uw BTicino-verlichting",
+        "title": "BTicino-opties",
+        "description": "Stel in hoe de BTicino-integratie werkt",
         "data": {
           "light_as_lock": "Gebruik verlichtingsrelais als slot (alternatieve configuratie)",
           "history_enabled": "Oproepgeschiedenis bewaren (afbeeldingen op schijf)",
-          "history_retention_days": "Bewaartermijn",
+          "history_retention_days": "Bewaartermijn (dagen)",
           "history_max_events": "Maximaal aantal bewaarde gebeurtenissen"
         }
       }

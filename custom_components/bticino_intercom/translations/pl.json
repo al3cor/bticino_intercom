@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Dom"
         }
+      },
+      "init_options": {
+        "title": "Opcje BTicino",
+        "description": "Skonfiguruj działanie integracji BTicino",
+        "data": {
+          "light_as_lock": "Użyj przekaźnika oświetlenia jako zamka (konfiguracja alternatywna)",
+          "history_enabled": "Zapisuj historię połączeń (zdjęcia na dysku)",
+          "history_retention_days": "Okres przechowywania (dni)",
+          "history_max_events": "Maksymalna liczba zapisanych zdarzeń"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "Opcje oświetlenia BTicino",
-        "description": "Skonfiguruj zachowanie oświetlenia BTicino",
+        "title": "Opcje BTicino",
+        "description": "Skonfiguruj działanie integracji BTicino",
         "data": {
           "light_as_lock": "Użyj przekaźnika oświetlenia jako zamka (konfiguracja alternatywna)",
           "history_enabled": "Zapisuj historię połączeń (zdjęcia na dysku)",
-          "history_retention_days": "Okres przechowywania",
+          "history_retention_days": "Okres przechowywania (dni)",
           "history_max_events": "Maksymalna liczba zapisanych zdarzeń"
         }
       }

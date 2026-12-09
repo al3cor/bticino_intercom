@@ -22,6 +22,16 @@
         "data": {
           "home_id": "घर"
         }
+      },
+      "init_options": {
+        "title": "BTicino विकल्प",
+        "description": "BTicino इंटीग्रेशन का व्यवहार सेट करें",
+        "data": {
+          "light_as_lock": "प्रकाश रिले को लॉक के रूप में उपयोग करें (वैकल्पिक सेटअप)",
+          "history_enabled": "कॉल इतिहास सहेजें (चित्र डिस्क पर)",
+          "history_retention_days": "सहेजने की अवधि (दिन)",
+          "history_max_events": "सहेजी जाने वाली घटनाओं की अधिकतम संख्या"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "BTicino प्रकाश विकल्प",
-        "description": "अपने BTicino प्रकाश के व्यवहार को कॉन्फ़िगर करें",
+        "title": "BTicino विकल्प",
+        "description": "BTicino इंटीग्रेशन का व्यवहार सेट करें",
         "data": {
           "light_as_lock": "प्रकाश रिले को लॉक के रूप में उपयोग करें (वैकल्पिक सेटअप)",
           "history_enabled": "कॉल इतिहास सहेजें (चित्र डिस्क पर)",
-          "history_retention_days": "सहेजने की अवधि",
+          "history_retention_days": "सहेजने की अवधि (दिन)",
           "history_max_events": "सहेजी जाने वाली घटनाओं की अधिकतम संख्या"
         }
       }

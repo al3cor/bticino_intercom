@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Home"
         }
+      },
+      "init_options": {
+        "title": "BTicino Options",
+        "description": "Configure how your BTicino integration behaves",
+        "data": {
+          "light_as_lock": "Use light relay as door lock (Spanish installation method)",
+          "history_enabled": "Save call history (snapshots + vignettes on disk)",
+          "history_retention_days": "Retention period (days)",
+          "history_max_events": "Maximum number of stored events"
+        }
       }
     },
     "error": {
@@ -43,7 +53,7 @@
         "data": {
           "light_as_lock": "Use light relay as door lock (Spanish installation method)",
           "history_enabled": "Save call history (snapshots + vignettes on disk)",
-          "history_retention_days": "Retention period",
+          "history_retention_days": "Retention period (days)",
           "history_max_events": "Maximum number of stored events"
         }
       }

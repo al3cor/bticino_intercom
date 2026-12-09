@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Haus"
         }
+      },
+      "init_options": {
+        "title": "BTicino-Optionen",
+        "description": "Lege fest, wie sich die BTicino-Integration verhält",
+        "data": {
+          "light_as_lock": "Beleuchtungsrelais als Schloss verwenden (alternative Konfiguration)",
+          "history_enabled": "Anrufverlauf speichern (Bilder auf der Festplatte)",
+          "history_retention_days": "Aufbewahrungsdauer (Tage)",
+          "history_max_events": "Maximale Anzahl gespeicherter Ereignisse"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "BTicino-Beleuchtungsoptionen",
-        "description": "Konfigurieren Sie das Verhalten Ihrer BTicino-Beleuchtung",
+        "title": "BTicino-Optionen",
+        "description": "Lege fest, wie sich die BTicino-Integration verhält",
         "data": {
           "light_as_lock": "Beleuchtungsrelais als Schloss verwenden (alternative Konfiguration)",
           "history_enabled": "Anrufverlauf speichern (Bilder auf der Festplatte)",
-          "history_retention_days": "Aufbewahrungsdauer",
+          "history_retention_days": "Aufbewahrungsdauer (Tage)",
           "history_max_events": "Maximale Anzahl gespeicherter Ereignisse"
         }
       }

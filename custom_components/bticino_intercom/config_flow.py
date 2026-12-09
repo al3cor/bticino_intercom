@@ -51,7 +51,6 @@ STEP_INIT_OPTIONS_SCHEMA = vol.Schema(
                 max=HISTORY_MAX_RETENTION_DAYS,
                 step=1,
                 mode=selector.NumberSelectorMode.BOX,
-                unit_of_measurement="days",
             ),
         ),
         vol.Optional(
@@ -63,7 +62,6 @@ STEP_INIT_OPTIONS_SCHEMA = vol.Schema(
                 max=HISTORY_MAX_MAX_EVENTS,
                 step=1,
                 mode=selector.NumberSelectorMode.BOX,
-                unit_of_measurement="events",
             ),
         ),
     }
@@ -111,7 +109,6 @@ class BticinoOptionsFlowHandler(config_entries.OptionsFlow):
                         max=HISTORY_MAX_RETENTION_DAYS,
                         step=1,
                         mode=selector.NumberSelectorMode.BOX,
-                        unit_of_measurement="days",
                     ),
                 ),
                 vol.Optional(
@@ -123,7 +120,6 @@ class BticinoOptionsFlowHandler(config_entries.OptionsFlow):
                         max=HISTORY_MAX_MAX_EVENTS,
                         step=1,
                         mode=selector.NumberSelectorMode.BOX,
-                        unit_of_measurement="events",
                     ),
                 ),
             }

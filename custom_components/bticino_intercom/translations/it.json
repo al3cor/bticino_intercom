@@ -22,6 +22,16 @@
         "data": {
           "home_id": "Casa"
         }
+      },
+      "init_options": {
+        "title": "Opzioni BTicino",
+        "description": "Configura il comportamento dell'integrazione BTicino",
+        "data": {
+          "light_as_lock": "Usa il relè dell'illuminazione come serratura (configurazione alternativa)",
+          "history_enabled": "Salva lo storico delle chiamate (istantanee e miniature su disco)",
+          "history_retention_days": "Periodo di conservazione (giorni)",
+          "history_max_events": "Numero massimo di eventi salvati"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "Opzioni Luci BTicino",
-        "description": "Configura il comportamento delle tue luci BTicino",
+        "title": "Opzioni BTicino",
+        "description": "Configura il comportamento dell'integrazione BTicino",
         "data": {
           "light_as_lock": "Usa il relè dell'illuminazione come serratura (configurazione alternativa)",
           "history_enabled": "Salva lo storico delle chiamate (istantanee e miniature su disco)",
-          "history_retention_days": "Periodo di conservazione",
+          "history_retention_days": "Periodo di conservazione (giorni)",
           "history_max_events": "Numero massimo di eventi salvati"
         }
       }

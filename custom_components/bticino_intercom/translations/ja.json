@@ -22,6 +22,16 @@
         "data": {
           "home_id": "ホーム"
         }
+      },
+      "init_options": {
+        "title": "BTicinoオプション",
+        "description": "BTicino 統合の動作を設定します",
+        "data": {
+          "light_as_lock": "照明リレーをロックとして使用（代替設定）",
+          "history_enabled": "通話履歴を保存する (画像をディスクに保存)",
+          "history_retention_days": "保存期間 (日)",
+          "history_max_events": "保存するイベントの最大数"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "BTicino照明オプション",
-        "description": "BTicino照明の動作を設定",
+        "title": "BTicinoオプション",
+        "description": "BTicino 統合の動作を設定します",
         "data": {
           "light_as_lock": "照明リレーをロックとして使用（代替設定）",
           "history_enabled": "通話履歴を保存する (画像をディスクに保存)",
-          "history_retention_days": "保存期間",
+          "history_retention_days": "保存期間 (日)",
           "history_max_events": "保存するイベントの最大数"
         }
       }

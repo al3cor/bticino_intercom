@@ -22,6 +22,16 @@
         "data": {
           "home_id": "家庭"
         }
+      },
+      "init_options": {
+        "title": "BTicino 选项",
+        "description": "设置 BTicino 集成的行为",
+        "data": {
+          "light_as_lock": "使用照明继电器作为锁（替代设置）",
+          "history_enabled": "保存通话记录（图片保存在磁盘上）",
+          "history_retention_days": "保留期限 (天)",
+          "history_max_events": "最多保存的事件数"
+        }
       }
     },
     "error": {
@@ -38,12 +48,12 @@
   "options": {
     "step": {
       "init": {
-        "title": "BTicino照明选项",
-        "description": "配置BTicino照明的行为",
+        "title": "BTicino 选项",
+        "description": "设置 BTicino 集成的行为",
         "data": {
           "light_as_lock": "使用照明继电器作为锁（替代设置）",
           "history_enabled": "保存通话记录（图片保存在磁盘上）",
-          "history_retention_days": "保留期限",
+          "history_retention_days": "保留期限 (天)",
           "history_max_events": "最多保存的事件数"
         }
       }

@@ -22,6 +22,16 @@
         "data": {
           "home_id": "住家"
         }
+      },
+      "init_options": {
+        "title": "BTicino 選項",
+        "description": "設定 BTicino 整合的行為",
+        "data": {
+          "light_as_lock": "將燈光繼電器當作門鎖使用（西班牙安裝方式）",
+          "history_enabled": "儲存通話紀錄（快照與縮圖存於磁碟）",
+          "history_retention_days": "保留期限 (天)",
+          "history_max_events": "儲存事件數量上限"
+        }
       }
     },
     "error": {
@@ -39,11 +49,11 @@
     "step": {
       "init": {
         "title": "BTicino 選項",
-        "description": "設定 BTicino 整合的運作方式",
+        "description": "設定 BTicino 整合的行為",
         "data": {
           "light_as_lock": "將燈光繼電器當作門鎖使用（西班牙安裝方式）",
           "history_enabled": "儲存通話紀錄（快照與縮圖存於磁碟）",
-          "history_retention_days": "保留期限",
+          "history_retention_days": "保留期限 (天)",
           "history_max_events": "儲存事件數量上限"
         }
       }
