@@ -19,6 +19,8 @@
 > - every text translated in the 15 languages of the integration, entity names included;
 > - the bridge's last boot no longer changes at every poll; the "last event" keeps only the intercom's events;
 > - the intercom shows its commercial name (e.g. *Classe 300 EOS*) with its code (BNCX) as model ID;
+> - call pictures saved as standard JPEG (the cloud's RGB ones showed pink and green in thumbnails);
+> - from [#132](https://github.com/k-the-hidden-hero/bticino_intercom/pull/132) by fabioscarparo: a reload after a restart no longer logs "Unable to remove unknown job listener";
 > - `pybticino` installed from fedem95's `eos-fcm-main` branch, pinned to the tested commit (FCM is not on PyPI yet).
 >
 > The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).
