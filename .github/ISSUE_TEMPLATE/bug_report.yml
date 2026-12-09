@@ -1,0 +1,59 @@
+name: Problem report
+description: Something does not work with this fork (answering calls, Call Home, switches, sensors...)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! This is the **al3cor fork** (k-the-hidden-hero's integration + fedem95's Classe 300 EOS
+        work + the changes listed in the README). If the same problem happens with the original integration, please
+        report it there too: https://github.com/k-the-hidden-hero/bticino_intercom/issues
+        Remove e-mail addresses, home names and tokens from what you paste.
+  - type: dropdown
+    id: model
+    attributes:
+      label: Intercom
+      description: The bridge model (Settings → Devices → your intercom → model ID).
+      options:
+        - Classe 300 EOS (BNCX)
+        - Classe 300X (BNC3)
+        - Classe 100X (BNC1)
+        - EasyKit (BDIY)
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Intercom firmware
+      placeholder: e.g. 4.00.18
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and integration versions
+      placeholder: e.g. HA 2026.12.1, integration 2.0.5.4
+    validations:
+      required: true
+  - type: checkboxes
+    id: setup
+    attributes:
+      label: Setup
+      options:
+        - label: Netatmo cameras in the same home
+        - label: More than one outdoor station
+        - label: bticino_intercom_fcm.json is in the config folder (needed to answer calls)
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Steps to reproduce, and where (dashboard card, app, automation).
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: |
+        Enable debug for `custom_components.bticino_intercom` and `pybticino` (Settings → Devices & services →
+        BTicino → Enable debug logging), reproduce, then paste the relevant lines.
+      render: text

@@ -21,9 +21,21 @@
 > - the intercom shows its commercial name (e.g. *Classe 300 EOS*) with its code (BNCX) as model ID;
 > - call pictures saved as standard JPEG (the cloud's RGB ones showed pink and green in thumbnails);
 > - from [#132](https://github.com/k-the-hidden-hero/bticino_intercom/pull/132) by fabioscarparo: a reload after a restart no longer logs "Unable to remove unknown job listener";
+> - from fpizzo20's fork: do-not-disturb and studio mode (Classe 300X) read every 10 minutes instead of 30 s, to stay
+>   under the Netatmo API limit (#134);
 > - `pybticino` installed from fedem95's `eos-fcm-main` branch, pinned to the tested commit (FCM is not on PyPI yet).
 >
 > The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).
+>
+> **Other models.** Answering calls from Home Assistant is enabled only on the Classe 300 EOS (BNCX), the model
+> tested here. Classe 100X (BNC1), 300X (BNC3) and EasyKit (BDIY) keep what the original integration does (live view,
+> door, history); fabioscarparo's work in [#128](https://github.com/k-the-hidden-hero/bticino_intercom/pull/128)
+> shows answering on a Classe 100X16E. If you own one of them and can test, please open an issue.
+>
+> **Versions** are `2.0.5.N`: the original's 2.0.5 plus the fork's N-th change set, so Home Assistant sees each one as
+> newer. **Problems**: [open an issue here](https://github.com/al3cor/bticino_intercom/issues/new/choose) with the
+> model, the versions and a debug log (the form asks for them).
+
 
 A Home Assistant custom integration for **BTicino Classe 100X, 300X and 300 EOS** video intercom systems, and for **BTicino/Legrand EasyKit** WiFi kits. Monitor calls, control door locks, manage staircase lights, stream live video, and talk back — all from your Home Assistant dashboard.
 

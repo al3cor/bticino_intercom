@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Original integration (k-the-hidden-hero)
+    url: https://github.com/k-the-hidden-hero/bticino_intercom/issues
+    about: Problems that also happen with the original integration
+  - name: Dashboard card of this fork
+    url: https://github.com/al3cor/bticino_ha_extras/issues
+    about: Problems with the intercom card (video, audio, buttons in the browser)

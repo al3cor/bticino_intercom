@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, dev/*]
+    branches: [main, al3cor, dev/*]
   pull_request:
-    branches: [main, dev/*]
+    branches: [main, al3cor, dev/*]
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
