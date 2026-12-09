@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "इंटरकॉम ने {setting} = {value} की पुष्टि नहीं की।"
+    },
+    "call_home_voice_only": {
+      "message": "केवल आवाज़"
     }
   },
   "services": {

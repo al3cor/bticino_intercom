@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "Die Sprechanlage hat {setting} = {value} nicht bestätigt."
+    },
+    "call_home_voice_only": {
+      "message": "NUR AUDIO"
     }
   },
   "services": {

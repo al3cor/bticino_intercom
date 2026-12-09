@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "Interfonul nu a confirmat {setting} = {value}."
+    },
+    "call_home_voice_only": {
+      "message": "DOAR VOCE"
     }
   },
   "services": {

@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "لم يؤكد الإنتركم {setting} = {value}."
+    },
+    "call_home_voice_only": {
+      "message": "صوت فقط"
     }
   },
   "services": {

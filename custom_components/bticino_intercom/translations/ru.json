@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "Домофон не подтвердил {setting} = {value}."
+    },
+    "call_home_voice_only": {
+      "message": "ТОЛЬКО ГОЛОС"
     }
   },
   "services": {

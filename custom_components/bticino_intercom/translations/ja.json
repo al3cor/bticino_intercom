@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "インターホンが {setting} = {value} を確認しませんでした。"
+    },
+    "call_home_voice_only": {
+      "message": "音声のみ"
     }
   },
   "services": {

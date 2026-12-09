@@ -16,6 +16,7 @@ Metadata is persisted via ``helpers.storage.Store`` under the key
 from __future__ import annotations
 
 import asyncio
+import io
 import logging
 import shutil
 from datetime import UTC, datetime, timedelta
@@ -55,6 +56,58 @@ def _clamp(value: int, low: int, high: int) -> int:
     return max(low, min(high, value))
 
 
+def _is_rgb_jpeg(data: bytes) -> bool:
+    """Whether a JPEG stores RGB instead of YCbCr (Adobe APP14 marker with transform 0).
+
+    The BTicino cloud sends its call pictures this way. Pillow and browsers show
+    them right, but Home Assistant's thumbnails (TurboJPEG) read them as YCbCr:
+    the device page and the dashboards show them pink and green.
+    """
+    if data[:2] != b"\xff\xd8":
+        return False
+    pos = 2
+    while pos + 4 <= len(data) and data[pos] == 0xFF:
+        marker = data[pos + 1]
+        length = int.from_bytes(data[pos + 2 : pos + 4], "big")
+        if marker == 0xEE and data[pos + 4 : pos + 9] == b"Adobe" and length >= 12:
+            return data[pos + 1 + length] == 0
+        if marker == 0xDA:  # start of scan: no Adobe marker before it
+            return False
+        pos += 2 + length
+    return False
+
+
+def standard_jpeg(data: bytes) -> bytes:
+    """The picture as a standard YCbCr JPEG when it is stored as RGB; otherwise unchanged."""
+    if not _is_rgb_jpeg(data):
+        return data
+    from PIL import Image
+
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            out = io.BytesIO()
+            image.convert("RGB").save(out, "JPEG", quality=92)
+    except (OSError, ValueError) as err:
+        _LOGGER.debug("Could not convert an RGB JPEG, kept as it is: %s", err)
+        return data
+    return out.getvalue()
+
+
+def _standardize_stored_images(root: Path) -> int:
+    """Convert the RGB JPEGs already on disk (stored by earlier versions); return how many."""
+    converted = 0
+    for path in root.glob("*/*.jpg"):
+        try:
+            data = path.read_bytes()
+            fixed = standard_jpeg(data)
+            if fixed is not data:
+                path.write_bytes(fixed)
+                converted += 1
+        except OSError as err:
+            _LOGGER.debug("Could not convert %s: %s", path, err)
+    return converted
+
+
 class EventHistoryStore:
     """Persist doorbell events with their associated images."""
 
@@ -86,6 +139,9 @@ class EventHistoryStore:
             if isinstance(events, list):
                 self._events = [e for e in events if isinstance(e, dict)]
         await self.hass.async_add_executor_job(self._ensure_root)
+        converted = await self.hass.async_add_executor_job(_standardize_stored_images, self._root)
+        if converted:
+            _LOGGER.info("Converted %d stored call pictures from RGB to standard JPEG", converted)
         self._loaded = True
         _LOGGER.debug("Loaded %d historical events for entry %s", len(self._events), self.entry_id)
 
@@ -344,7 +400,7 @@ class EventHistoryStore:
 
         def _write() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            target.write_bytes(standard_jpeg(data))
 
         try:
             await self.hass.async_add_executor_job(_write)

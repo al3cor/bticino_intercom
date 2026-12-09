@@ -1498,13 +1498,23 @@ class BticinoCallHomeCamera(BticinoWebRTCCamera):
         self._poster: bytes | None = None
 
     async def async_camera_image(self, width: int | None = None, height: int | None = None) -> bytes | None:
-        """Return a static 'VOICE ONLY' placeholder."""
+        """Return a static "voice only" placeholder, in the user's language."""
         if self._poster is None:
-            self._poster = await self.hass.async_add_executor_job(self._generate_poster)
+            from homeassistant.helpers.translation import async_get_translations
+
+            language = self.hass.config.language
+            prefix = f"component.{DOMAIN}"
+            names = await async_get_translations(self.hass, language, "entity", [DOMAIN])
+            texts = await async_get_translations(self.hass, language, "exceptions", [DOMAIN])
+            title = names.get(f"{prefix}.entity.camera.call_home.name") or "Call Home"
+            subtitle = texts.get(f"{prefix}.exceptions.call_home_voice_only.message") or "VOICE ONLY"
+            self._poster = await self.hass.async_add_executor_job(
+                self._generate_poster, title.upper(), subtitle.upper()
+            )
         return self._poster
 
     @staticmethod
-    def _generate_poster() -> bytes:
+    def _generate_poster(title: str = "CALL HOME", subtitle: str = "VOICE ONLY") -> bytes:
         import io
 
         from PIL import Image, ImageDraw, ImageFont
@@ -1514,9 +1524,23 @@ class BticinoCallHomeCamera(BticinoWebRTCCamera):
         draw = ImageDraw.Draw(img)
         font_title = ImageFont.load_default(size=42)
         font_sub = ImageFont.load_default(size=28)
-        draw.text((width / 2, height / 2 - 40), "CALL HOME", fill=(255, 255, 255), font=font_title, anchor="mm")
-        draw.text((width / 2, height / 2 + 20), "VOICE ONLY", fill=(180, 0, 0), font=font_sub, anchor="mm")
+        # Pillow's built-in font has basic Latin only: a text it cannot draw stays in English
+        if not _font_draws(font_title, title + subtitle):
+            title, subtitle = "CALL HOME", "VOICE ONLY"
+        draw.text((width / 2, height / 2 - 40), title, fill=(255, 255, 255), font=font_title, anchor="mm")
+        draw.text((width / 2, height / 2 + 20), subtitle, fill=(180, 0, 0), font=font_sub, anchor="mm")
         draw.rectangle([15, 15, width - 15, height - 15], outline=(60, 60, 60), width=2)
         buf = io.BytesIO()
         img.save(buf, format="PNG")
         return buf.getvalue()
+
+
+def _font_draws(font, text: str) -> bool:
+    """Whether the font has a glyph for every character of the text (not its "missing" box)."""
+    from PIL import Image
+
+    def mask(char: str) -> bytes:
+        return Image.Image()._new(font.getmask(char)).tobytes()
+
+    missing = mask("\uffff")
+    return all(mask(char) != missing for char in set(text) if not char.isspace())

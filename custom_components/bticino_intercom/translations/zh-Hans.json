@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "对讲机未确认 {setting} = {value}。"
+    },
+    "call_home_voice_only": {
+      "message": "仅语音"
     }
   },
   "services": {

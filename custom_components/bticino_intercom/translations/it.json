@@ -238,6 +238,9 @@
     },
     "config_not_confirmed": {
       "message": "Il citofono non ha confermato {setting} = {value}."
+    },
+    "call_home_voice_only": {
+      "message": "SOLO VOCE"
     }
   },
   "services": {
