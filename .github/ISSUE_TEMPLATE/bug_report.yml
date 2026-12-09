@@ -31,7 +31,7 @@ body:
     id: versions
     attributes:
       label: Home Assistant and integration versions
-      placeholder: e.g. HA 2026.12.1, integration 2.0.5.4
+      placeholder: e.g. HA 2026.12.1, integration 2.0.5.5
     validations:
       required: true
   - type: checkboxes

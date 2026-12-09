@@ -23,6 +23,7 @@
 > - from [#132](https://github.com/k-the-hidden-hero/bticino_intercom/pull/132) by fabioscarparo: a reload after a restart no longer logs "Unable to remove unknown job listener";
 > - from fpizzo20's fork: do-not-disturb and studio mode (Classe 300X) read every 10 minutes instead of 30 s, to stay
 >   under the Netatmo API limit (#134);
+> - the FCM support is imported outside the event loop (no "Detected blocking call" warning at startup);
 > - `pybticino` installed from fedem95's `eos-fcm-main` branch, pinned to the tested commit (FCM is not on PyPI yet).
 >
 > The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).

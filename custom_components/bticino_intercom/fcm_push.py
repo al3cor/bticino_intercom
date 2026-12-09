@@ -16,6 +16,7 @@ Only ``-rtc`` pushes are forwarded to the coordinator: the status pushes
 
 from __future__ import annotations
 
+import importlib
 import json
 import logging
 from pathlib import Path
@@ -89,7 +90,10 @@ async def async_start_fcm_listener(
         return None
 
     try:
-        from pybticino.fcm import FcmAppConfig, FcmCallListener
+        # firebase-messaging imports protobuf and cryptography: slow, and a blocking
+        # import inside the event loop is reported by Home Assistant as a warning.
+        fcm = await hass.async_add_import_executor_job(importlib.import_module, "pybticino.fcm")
+        FcmAppConfig, FcmCallListener = fcm.FcmAppConfig, fcm.FcmCallListener
     except ImportError as err:
         _LOGGER.warning("FCM support is not installed (%s); incoming calls cannot be answered", err)
         return None
