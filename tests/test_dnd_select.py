@@ -182,3 +182,13 @@ async def test_the_old_switch_is_removed_from_the_registry(
     )
 
     assert er.async_get(hass).async_get_entity_id(SWITCH_DOMAIN, DOMAIN, OLD_SWITCH_UNIQUE_ID) is None
+
+
+def test_do_not_disturb_and_studio_are_read_every_ten_minutes() -> None:
+    """Every read is an API call shared with the account's other devices (#134): not every 30 s."""
+    from datetime import timedelta
+
+    from custom_components.bticino_intercom import select, switch
+
+    assert timedelta(minutes=10) == select.SCAN_INTERVAL
+    assert timedelta(minutes=10) == switch.SCAN_INTERVAL

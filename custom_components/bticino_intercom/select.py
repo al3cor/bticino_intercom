@@ -33,7 +33,10 @@ from .const import DEFAULT_DND_DURATION_MINUTES, DND_DURATION_STORE, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-SCAN_INTERVAL = timedelta(seconds=30)
+# Each read is a call to the Netatmo API, shared with the other Netatmo devices of the account
+# (thermostats, cameras): every 30 s it went over the hourly limit (429). A command reads the
+# state back at once anyway. From fpizzo20/bticino_intercom (casa branch); see also #134.
+SCAN_INTERVAL = timedelta(minutes=10)
 
 OPTION_RINGTONE_ON = "ringtone_on"
 OPTION_TEMPORARILY_MUTED = "temporarily_muted"
