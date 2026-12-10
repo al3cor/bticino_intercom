@@ -22,9 +22,9 @@
     "aioice"
   ],
   "requirements": [
-    "pybticino[fcm] @ git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23",
+    "pybticino[fcm]@git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23",
     "firebase-messaging>=0.4.5",
     "aiortc>=1.16.0"
   ],
-  "version": "2.0.5.5"
+  "version": "2.0.5.6"
 }
