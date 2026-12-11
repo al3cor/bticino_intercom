@@ -24,7 +24,12 @@
 > - from fpizzo20's fork: do-not-disturb and studio mode (Classe 300X) read every 10 minutes instead of 30 s, to stay
 >   under the Netatmo API limit (#134);
 > - the FCM support is imported outside the event loop (no "Detected blocking call" warning at startup);
-> - `pybticino` installed from fedem95's `eos-fcm-main` branch, pinned to the tested commit (FCM is not on PyPI yet).
+> - `pybticino` pinned to 1.10.2rc3, fedem95's `eos-fcm-main` branch at the tested commit
+>   [8f86abd](https://github.com/fedem95/pybticino/commit/8f86abd491634a88b7fefdc80e7a32140fcd6d23). It is not on PyPI
+>   (FCM is not released yet), so **install it once before adding the integration**, from the Home Assistant container:
+>   `python3 -m uv pip install "pybticino[fcm] @ git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23"`.
+>   A pinned version, unlike a git URL, is not reinstalled at every start: Home Assistant no longer needs GitHub to
+>   boot, and the intercom loads even after a power cut that brings HA up before the internet (2.0.5.7).
 >
 > The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).
 >
