@@ -10,8 +10,8 @@
 > **Unofficial fork.** This is [k-the-hidden-hero/bticino_intercom](https://github.com/k-the-hidden-hero/bticino_intercom)
 > (MIT) with the Classe 300 EOS work of [fedem95](https://github.com/fedem95/bticino_intercom) (answering calls through
 > FCM, branch `eos-answer-main`), plus the changes below, tested on a Classe 300 EOS (BNCX) with a Netatmo outdoor
-> camera in the same home. All credit for the integration goes to them; the changes here are meant to be proposed
-> upstream. Branch `al3cor`; install it from HACS as a custom repository: `https://github.com/al3cor/bticino_intercom`.
+> camera in the same home. All credit for the integration goes to them; anyone is welcome to take the changes
+> here. Branch `al3cor`; install it from HACS as a custom repository: `https://github.com/al3cor/bticino_intercom`.
 >
 > Changes on top of fedem95's `eos-answer-main`:
 > - the bridge is the intercom module, not a Netatmo camera of the same home (#126, #135);
@@ -41,6 +41,14 @@
 > **Versions** are `2.0.5.N`: the original's 2.0.5 plus the fork's N-th change set, so Home Assistant sees each one as
 > newer. **Problems**: [open an issue here](https://github.com/al3cor/bticino_intercom/issues/new/choose) with the
 > model, the versions and a debug log (the form asks for them).
+
+## Related projects
+
+They work together, with the same Netatmo account; install only what you use.
+
+- [BTicino Intercom (Classe 300 EOS, fork al3cor)](https://github.com/al3cor/bticino_intercom) *(this project)*: the integration for the intercom, with doorbell and calls, door locks, voicemail and welcome message.
+- [BTicino Intercom Card (Classe 300 EOS, fork al3cor)](https://github.com/al3cor/bticino_ha_extras): the dashboard card, with live video and two-way audio, answering calls and the call history.
+- [Netatmo Cameras (push)](https://github.com/al3cor/netatmo_camera_push): the integration for the Netatmo cameras of the same home (such as the Smart Outdoor Camera), with detections, live video, recordings and timelapse.
 
 
 A Home Assistant custom integration for **BTicino Classe 100X, 300X and 300 EOS** video intercom systems, and for **BTicino/Legrand EasyKit** WiFi kits. Monitor calls, control door locks, manage staircase lights, stream live video, and talk back — all from your Home Assistant dashboard.
