@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+        with:
+          # the whole history and the tags: the notes fall back to the commits since the previous tag
+          fetch-depth: 0
 
       - uses: "home-assistant/actions/hassfest@master"
         name: HassFest
@@ -41,10 +44,15 @@ jobs:
           cd ${{ github.workspace }}/custom_components/bticino_intercom
           zip -r ${{ github.workspace }}/bticino_intercom-${{ env.VERSION }}.zip . -x ".*" -x "__pycache__/*"
 
+      # what the Home Assistant Marketplace shows in the update dialog
+      - name: Release notes from CHANGELOG.md
+        run: bash .github/scripts/release_notes.sh "$VERSION" > release_notes.md
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           name: Release ${{ env.VERSION }}
+          body_path: release_notes.md
           generate_release_notes: true
           draft: false
           prerelease: ${{ env.PRERELEASE == 'true' }}
