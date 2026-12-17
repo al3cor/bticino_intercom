@@ -1,0 +1,36 @@
+name: Release notes
+
+# Every release's description is its section of CHANGELOG.md: when the file
+# changes, the releases already published get the new text too. The tags and
+# the files of the releases are not touched.
+on:
+  push:
+    branches: [al3cor, main]
+    paths:
+      - CHANGELOG.md
+      - .github/scripts/release_notes.sh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notes:
+    name: Copy CHANGELOG.md into the releases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          # the tags, for the link to the previous version
+          fetch-depth: 0
+
+      - name: Update every release description
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list --limit 200 --json tagName --jq '.[].tagName' | while read -r tag; do
+            bash .github/scripts/release_notes.sh "$tag" > notes.md
+            gh release edit "$tag" --notes-file notes.md
+            echo "$tag updated"
+          done

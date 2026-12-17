@@ -53,7 +53,6 @@ jobs:
         with:
           name: Release ${{ env.VERSION }}
           body_path: release_notes.md
-          generate_release_notes: true
           draft: false
           prerelease: ${{ env.PRERELEASE == 'true' }}
           files: |
