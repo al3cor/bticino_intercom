@@ -1,32 +1,18 @@
 """A Classe 300 EOS home that also has a Netatmo camera still answers calls (#126)."""
 
-import json
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from homeassistant.core import HomeAssistant
 
-from custom_components.bticino_intercom.fcm_push import FCM_CONFIG_FILE, async_start_fcm_listener
+from custom_components.bticino_intercom.fcm_push import async_start_fcm_listener
 
 from .conftest import BRIDGE_MAC, HOME_ID
 
-pytest.importorskip("pybticino.fcm")
+pytest.importorskip("firebase_messaging")
 
-APP_CONFIG = {
-    "api_key": "test-api-key",
-    "app_id": "1:123456789:android:abcdef0123456789",
-    "project_id": "test-project",
-    "cert_sha1": "ABCDEF",
-}
 CAMERA_MAC = "70:ee:50:00:00:01"
-
-
-@pytest.fixture(autouse=True)
-def _remove_config_file(hass: HomeAssistant):
-    yield
-    Path(hass.config.path(FCM_CONFIG_FILE)).unlink(missing_ok=True)
 
 
 async def test_fcm_starts_when_a_netatmo_camera_is_listed_first(
@@ -48,11 +34,9 @@ async def test_fcm_starts_when_a_netatmo_camera_is_listed_first(
     coordinator._main_device_id = None
     coordinator.data = await coordinator._async_update_data()
 
-    with open(hass.config.path(FCM_CONFIG_FILE), "w", encoding="utf-8") as fh:
-        fh.write(json.dumps(APP_CONFIG))
     instance = MagicMock()
     instance.async_start = AsyncMock()
-    with patch("pybticino.fcm.FcmCallListener", return_value=instance):
+    with patch("custom_components.bticino_intercom.fcm_client.FcmCallListener", return_value=instance):
         listener = await async_start_fcm_listener(hass, SimpleNamespace(entry_id="e1"), MagicMock(), coordinator)
 
     assert coordinator.main_device_id == BRIDGE_MAC

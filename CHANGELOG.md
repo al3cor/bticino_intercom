@@ -7,6 +7,16 @@ Il titolo di ogni versione (`## vX.Y.Z.N (GG/MM/AAAA)`) deve iniziare col nome d
 sezione diventa la descrizione della release su GitHub, che il Marketplace di Home Assistant mostra nella finestra
 dell'aggiornamento. Si scrive per chi usa l'integrazione, in parole semplici.
 
+## v2.0.5.8 (21/12/2026)
+
+### Migliorato
+- La risposta alle chiamate della Classe 300 EOS funziona appena installata l'integrazione: non serve più estrarre un
+  file dall'app Android né installare nulla a mano. La registrazione per ricevere gli squilli usa solo i dati pubblici
+  dell'app, senza chiavi (scoperta di thekoma). Chi usava già il file può cancellarlo: la registrazione esistente
+  resta valida.
+- L'elenco dei dispositivi si scarica dal cloud Netatmo una volta l'ora invece che ogni 5 minuti: circa un quarto di
+  chiamate in meno, per restare nel nuovo limite di Netatmo da marzo 2027 (dall'integrazione originale).
+
 ## v2.0.5.7 (11/12/2026)
 
 ### Corretto

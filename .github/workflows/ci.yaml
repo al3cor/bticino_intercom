@@ -71,9 +71,7 @@ jobs:
           pip install --upgrade pip
           pip install pytest pytest-asyncio pytest-homeassistant-custom-component freezegun
           pip install websockets PyTurboJPEG
-          # pybticino 1.10.2rc3 is not on PyPI: install the commit it is built from, then the
-          # manifest's pinned requirement is already met (same requirements HA installs).
-          pip install "pybticino[fcm] @ git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23"
+          # The same requirements Home Assistant installs, all from PyPI.
           jq -r '.requirements[]' custom_components/bticino_intercom/manifest.json | xargs pip install
 
       - name: Run tests

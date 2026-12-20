@@ -24,6 +24,23 @@ def no_answer_preparation():
         yield
 
 
+@pytest.fixture(autouse=True)
+def no_real_fcm(request):
+    """Keep the FCM receiver off the network in the integration's setup tests.
+
+    It needs no user file, so a Classe 300 EOS setup starts it on its own and
+    would check in to Google. test_fcm_client tests the real class.
+    """
+    if request.module.__name__.endswith("test_fcm_client"):
+        yield
+        return
+    listener = MagicMock()
+    listener.async_start = AsyncMock()
+    listener.async_stop = AsyncMock()
+    with patch("custom_components.bticino_intercom.fcm_client.FcmCallListener", return_value=listener):
+        yield
+
+
 # --- Constants matching real captured data ---
 
 HOME_ID = "67bdb3ed5b5e8e648a0b80f6"

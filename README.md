@@ -24,12 +24,13 @@
 > - from fpizzo20's fork: do-not-disturb and studio mode (Classe 300X) read every 10 minutes instead of 30 s, to stay
 >   under the Netatmo API limit (#134);
 > - the FCM support is imported outside the event loop (no "Detected blocking call" warning at startup);
-> - `pybticino` pinned to 1.10.2rc3, fedem95's `eos-fcm-main` branch at the tested commit
->   [8f86abd](https://github.com/fedem95/pybticino/commit/8f86abd491634a88b7fefdc80e7a32140fcd6d23). It is not on PyPI
->   (FCM is not released yet), so **install it once before adding the integration**, from the Home Assistant container:
->   `python3 -m uv pip install "pybticino[fcm] @ git+https://github.com/fedem95/pybticino.git@8f86abd491634a88b7fefdc80e7a32140fcd6d23"`.
->   A pinned version, unlike a git URL, is not reinstalled at every start: Home Assistant no longer needs GitHub to
->   boot, and the intercom loads even after a power cut that brings HA up before the internet (2.0.5.7).
+> - answering a Classe 300 EOS ring works **right after installing**: no key, no file from the Android app, no
+>   manual step. The push receiver registers with the app's public identifiers only, as found by thekoma
+>   ([0bb04c5](https://github.com/k-the-hidden-hero/bticino_intercom/commit/0bb04c5)); fedem95's receiver, tested on
+>   the Classe 300 EOS, is carried in the integration (`fcm_client.py`), together with the resubscribe that waits for
+>   its ack (pybticino#37, merged but not released), so only released packages are needed: `pybticino==1.10.1` and
+>   `firebase-messaging==0.4.5`, installed by Home Assistant itself;
+> - the topology is fetched once an hour instead of at every poll (from #140), to stay under the Netatmo API limit;
 >
 > The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).
 >
@@ -391,14 +392,7 @@ intercoms:
 
 A Classe 300 EOS (bridge `BNCX`) sends its call offer only to push tokens registered as the Netatmo Android app through Firebase Cloud Messaging, never on the WebSocket the integration listens to. Without that offer Home Assistant sees the ring but cannot answer it.
 
-The integration can register such a token itself, but it needs the app's Firebase identity, which is **not** shipped with the integration. Each user extracts it from the Netatmo **Home + Security** APK (`com.netatmo.camera`):
-
-```bash
-pip install "pybticino[fcm]"
-python -m pybticino.fcm com.netatmo.camera.apk bticino_intercom_fcm.json
-```
-
-Copy `bticino_intercom_fcm.json` to the Home Assistant config directory (next to `configuration.yaml`) and reload the integration. Keep the file private and never commit it. The log then shows `Receiving call offers through FCM`; without the file the integration behaves as before.
+The integration registers such a token by itself, with nothing to configure: it checks in to Google as an Android device and uses only the app's public identifiers (package name, signing certificate fingerprint, Firebase sender id), so no API key and no file are needed. The log then shows `Receiving call offers through FCM`. If the registration fails, the integration behaves as before (ring seen, no answer) and tries again at the next reload.
 
 Merely receiving the offer does not answer anything. Unloading the integration removes the push token from the account.
 

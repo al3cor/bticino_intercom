@@ -40,7 +40,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.storage import Store
-from pybticino import AsyncAccount, AuthHandler, SignalingClient, WebsocketClient
+from pybticino import AsyncAccount, AuthHandler, WebsocketClient
 from pybticino.exceptions import ApiError, AuthError, PyBticinoException
 
 from .auth import async_with_auth_retry
@@ -62,6 +62,7 @@ from .coordinator import BticinoIntercomCoordinator
 from .fcm_push import async_start_fcm_listener, fcm_store
 from .history import EventHistoryStore, get_history_options
 from .media_source import BticinoHistoryImageView
+from .signaling import SignalingClient
 from .utils import get_module_subtype
 from .websocket_api import async_register_websocket_api
 

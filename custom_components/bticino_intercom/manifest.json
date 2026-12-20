@@ -22,9 +22,9 @@
     "aioice"
   ],
   "requirements": [
-    "pybticino[fcm]==1.10.2rc3",
-    "firebase-messaging>=0.4.5",
+    "pybticino==1.10.1",
+    "firebase-messaging==0.4.5",
     "aiortc>=1.16.0"
   ],
-  "version": "2.0.5.7"
+  "version": "2.0.5.8"
 }
