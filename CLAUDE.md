@@ -21,7 +21,7 @@ All code is in `custom_components/bticino_intercom/`.
 
 - `__init__.py` sets up the entry: `AuthHandler`, `AsyncAccount`, the push `WebsocketClient` (`/ws/`), the `SignalingClient` for WebRTC (`/appws/`), and the coordinator. It runs its own push reconnect loop with backoff, and registers the services (`reject_call`, and `inject_test_event` when the logger is at debug).
 - `coordinator.py` polls every 5 minutes (topology, home status, events) and handles pushes: RTC `call`/`rescind`/`terminate` and the `incoming_call`/`missed_call`/`accepted_call` status pushes. It fires `bticino_intercom_call` bus events and dispatcher signals.
-- `auth.py`: a rejected token is dropped and the password login is retried once; rejected credentials raise `ConfigEntryAuthFailed`, which starts reauth.
+- `auth.py`: `SerializedAuthHandler` lets one caller at a time renew the token. A rejected token is replaced in steps, each at most once: the token another request obtained meanwhile, the refresh token, the password login (Netatmo emails the user at each one). Rejected credentials raise `ConfigEntryAuthFailed`, which starts reauth.
 - `camera.py`: one WebRTC camera per external unit (`BNEU`), plus Call Home, which sends the same offer to the bridge's own module id and rings the indoor monitor. Offer mode for live view, answer mode for an incoming call's offer.
 - Entities: `lock` (`BNDL`), call `binary_sensor` and doorbell `event` (`BNEU`), `light` (`BNSL`/`BNVL`), `sensor`, and `select`/`switch`/`number` for `BNC3` settings. Entities carry a `module_id` attribute; the camera and doorbell of one unit share it, and cards pair them on it.
 - `history.py` and `media_source.py` keep the call history on disk; `websocket_api.py` serves it to cards as `bticino_intercom/history`.

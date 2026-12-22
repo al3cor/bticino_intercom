@@ -10,20 +10,138 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import UpdateFailed
-from pybticino import AsyncAccount, AuthHandler, WebsocketClient
+from pybticino import AsyncAccount, WebsocketClient
 from pybticino.exceptions import ApiError, AuthError, PyBticinoException
 from websockets.protocol import State
 
-from custom_components.bticino_intercom.auth import async_with_auth_retry
+from custom_components.bticino_intercom.auth import SerializedAuthHandler, async_with_auth_retry
 from custom_components.bticino_intercom.const import DOMAIN
 
 pytestmark = pytest.mark.usefixtures("enable_custom_integrations")
+
+REJECTED = ApiError(403, "Invalid access token")
+
+
+def _auth_without_refresh() -> AsyncMock:
+    """Return a handler whose refresh token no longer works: only the password is left."""
+    auth = AsyncMock()
+    auth.async_renew.return_value = False
+    return auth
+
+
+def _real_auth(refresh, login) -> SerializedAuthHandler:
+    """Return a real handler holding an unexpired token, with its two requests replaced."""
+    auth = SerializedAuthHandler(username="test@example.com", password="secret", session=MagicMock())
+    auth.set_tokens("old", "refresh", expires_at=9999999999)
+    auth._refresh_access_token = AsyncMock(side_effect=refresh)
+    auth.authenticate = AsyncMock(side_effect=login)
+    return auth
+
+
+async def test_concurrent_requests_share_one_renewal():
+    """Two requests that find the token expired must not send two refreshes."""
+
+    async def refresh():
+        await asyncio.sleep(0)
+        auth.set_tokens("new", "refresh", expires_at=9999999999)
+
+    auth = _real_auth(refresh, None)
+    auth.set_tokens("old", "refresh", expires_at=0)
+    assert await asyncio.gather(auth.get_access_token(), auth.get_access_token()) == ["new", "new"]
+    auth._refresh_access_token.assert_awaited_once()
+    auth.authenticate.assert_not_awaited()
+
+
+async def test_rejected_token_is_renewed_without_password(hass, mock_config_entry):
+    """The refresh token comes first: a password login emails the user."""
+
+    async def refresh():
+        auth.set_tokens("new", "refresh", expires_at=9999999999)
+
+    async def operation():
+        if await auth.get_access_token() == "old":
+            raise REJECTED
+        return "ok"
+
+    auth = _real_auth(refresh, None)
+    with patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear:
+        results = await asyncio.gather(
+            *(async_with_auth_retry(hass, mock_config_entry, auth, operation) for _ in range(3))
+        )
+    assert results == ["ok"] * 3
+    auth._refresh_access_token.assert_awaited_once()
+    auth.authenticate.assert_not_awaited()
+    clear.assert_not_awaited()
+
+
+async def test_token_replaced_meanwhile_is_only_retried(hass, mock_config_entry):
+    """When another request already has a new token, use it: no refresh, no login."""
+    auth = _real_auth(None, None)
+    calls = []
+
+    async def operation():
+        calls.append(auth.current_access_token)
+        if len(calls) == 1:
+            auth.set_tokens("new", "refresh", expires_at=9999999999)
+            raise REJECTED
+        return "ok"
+
+    assert await async_with_auth_retry(hass, mock_config_entry, auth, operation) == "ok"
+    assert calls == ["old", "new"]
+    auth._refresh_access_token.assert_not_awaited()
+    auth.authenticate.assert_not_awaited()
+
+
+@pytest.mark.parametrize("refresh_works", [True, False])
+async def test_password_is_the_last_resort(hass, mock_config_entry, refresh_works):
+    """Log in once when the refresh fails, or when the refreshed token is rejected too."""
+
+    async def refresh():
+        if not refresh_works:
+            auth.set_tokens(None, None)  # what pybticino does on invalid_grant
+            raise AuthError("Token refresh failed: invalid_grant")
+        auth.set_tokens("refreshed", "refresh", expires_at=9999999999)
+
+    async def login():
+        auth.set_tokens("logged-in", "refresh", expires_at=9999999999)
+
+    async def operation():
+        if auth.current_access_token != "logged-in":
+            raise REJECTED
+        return "ok"
+
+    auth = _real_auth(refresh, login)
+    with patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock):
+        assert await async_with_auth_retry(hass, mock_config_entry, auth, operation) == "ok"
+    auth._refresh_access_token.assert_awaited_once()
+    auth.authenticate.assert_awaited_once()
+
+
+async def test_always_rejected_token_stops(hass, mock_config_entry):
+    """Every recovery step runs at most once, even if each one yields a new token."""
+    count = iter(range(100))
+
+    async def new_token():
+        auth.set_tokens(f"token-{next(count)}", "refresh", expires_at=9999999999)
+
+    async def operation():
+        await new_token()
+        raise REJECTED
+
+    auth = _real_auth(new_token, new_token)
+    with (
+        patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock),
+        pytest.raises(ConfigEntryAuthFailed),
+    ):
+        await async_with_auth_retry(hass, mock_config_entry, auth, operation)
+    assert auth._refresh_access_token.await_count == 1
+    assert auth.authenticate.await_count == 1
 
 
 @pytest.mark.parametrize("password_valid", [True, False])
 async def test_real_library_refresh_fallback_is_not_duplicated(hass, mock_config_entry, password_valid):
     """Verify the real get_access_token fallback before omitting a second login."""
-    auth = AuthHandler(username="test@example.com", password="secret", session=MagicMock())
+    auth = SerializedAuthHandler(username="test@example.com", password="secret", session=MagicMock())
     auth.set_tokens("expired", "refresh", expires_at=0)
 
     async def login():
@@ -58,7 +176,7 @@ async def test_real_account_wrapped_http_401_recovers(hass, mock_config_entry):
     contexts[0].__aenter__ = AsyncMock(return_value=rejected)
     contexts[1].__aenter__ = AsyncMock(return_value=accepted)
     session.post.side_effect = contexts
-    auth = AuthHandler(username="test@example.com", password="secret", session=session)
+    auth = SerializedAuthHandler(username="test@example.com", password="secret", session=session)
     account = AsyncAccount(auth)
     with (
         patch.object(auth, "get_access_token", AsyncMock(return_value="token")),
@@ -73,7 +191,7 @@ async def test_real_account_wrapped_http_401_recovers(hass, mock_config_entry):
 
 async def test_real_websocket_connect_preserves_auth_cause(hass, mock_config_entry):
     """Exercise pybticino's real exception wrapping, not a mocked connect error."""
-    auth = MagicMock(spec=AuthHandler)
+    auth = MagicMock(spec=SerializedAuthHandler)
     auth.get_access_token = AsyncMock(side_effect=AuthError("Bad credentials"))
     auth.authenticate = AsyncMock()
     client = WebsocketClient(auth_handler=auth, message_callback=AsyncMock())
@@ -87,7 +205,7 @@ async def test_real_websocket_connect_preserves_auth_cause(hass, mock_config_ent
         await async_with_auth_retry(hass, mock_config_entry, auth, client.connect)
     clear.assert_awaited_once()
     connection.close.assert_awaited_once()
-    auth.authenticate.assert_not_awaited()
+    auth.async_login.assert_not_awaited()
 
 
 async def test_wrapped_api_rejection_retries_once(hass, mock_config_entry):
@@ -95,10 +213,10 @@ async def test_wrapped_api_rejection_retries_once(hass, mock_config_entry):
     error = PyBticinoException("WebSocket subscription failed")
     error.__cause__ = ApiError(403, "Invalid access token")
     operation = AsyncMock(side_effect=[error, None])
-    auth = AsyncMock()
+    auth = _auth_without_refresh()
     with patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock):
         await async_with_auth_retry(hass, mock_config_entry, auth, operation)
-    auth.authenticate.assert_awaited_once()
+    auth.async_login.assert_awaited_once()
     assert operation.await_count == 2
 
 
@@ -112,18 +230,18 @@ async def test_wrapped_api_rejection_retries_once(hass, mock_config_entry):
 )
 async def test_rejected_token_retries_once(hass, mock_config_entry, error):
     """A locally unexpired but rejected token needs a fresh password login."""
-    auth = AsyncMock()
+    auth = _auth_without_refresh()
     operation = AsyncMock(side_effect=[error, "recovered"])
     with patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear:
         assert await async_with_auth_retry(hass, mock_config_entry, auth, operation) == "recovered"
     clear.assert_awaited_once_with(hass, mock_config_entry)
-    auth.authenticate.assert_awaited_once()
+    auth.async_login.assert_awaited_once()
     assert operation.await_count == 2
 
 
 async def test_auth_error_does_not_repeat_library_password_fallback(hass, mock_config_entry):
     """pybticino already tried the stored password before raising AuthError."""
-    auth = AsyncMock()
+    auth = _auth_without_refresh()
     operation = AsyncMock(side_effect=AuthError("Bad credentials"))
     with (
         patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear,
@@ -131,26 +249,26 @@ async def test_auth_error_does_not_repeat_library_password_fallback(hass, mock_c
     ):
         await async_with_auth_retry(hass, mock_config_entry, auth, operation)
     clear.assert_awaited_once()
-    auth.authenticate.assert_not_awaited()
+    auth.async_login.assert_not_awaited()
     operation.assert_awaited_once()
 
 
 @pytest.mark.parametrize("error", [ApiError(403, "Permission denied"), ApiError(503, "Service unavailable")])
 async def test_other_api_errors_preserve_tokens(hass, mock_config_entry, error):
     """Permissions and outages must not cause another password login or reauth."""
-    auth = AsyncMock()
+    auth = _auth_without_refresh()
     with (
         patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear,
         pytest.raises(ApiError),
     ):
         await async_with_auth_retry(hass, mock_config_entry, auth, AsyncMock(side_effect=error))
     clear.assert_not_awaited()
-    auth.authenticate.assert_not_awaited()
+    auth.async_login.assert_not_awaited()
 
 
 async def test_repeated_rejection_is_bounded_and_clears_new_tokens(hass, mock_config_entry):
     """If a fresh token is also rejected, stop after one login and request reauth."""
-    auth = AsyncMock()
+    auth = _auth_without_refresh()
     operation = AsyncMock(side_effect=ApiError(403, "Invalid access token"))
     with (
         patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear,
@@ -158,15 +276,15 @@ async def test_repeated_rejection_is_bounded_and_clears_new_tokens(hass, mock_co
     ):
         await async_with_auth_retry(hass, mock_config_entry, auth, operation)
     assert clear.await_count == 2
-    auth.authenticate.assert_awaited_once()
+    auth.async_login.assert_awaited_once()
     assert operation.await_count == 2
 
 
 @pytest.mark.parametrize("error", [AuthError("Bad credentials"), ApiError(401, "Unauthorized")])
 async def test_failed_password_login_requests_reauth(hass, mock_config_entry, error):
     """A forced password login failure must reach HA's reauth handling."""
-    auth = AsyncMock()
-    auth.authenticate.side_effect = error
+    auth = _auth_without_refresh()
+    auth.async_login.side_effect = error
     operation = AsyncMock(side_effect=ApiError(403, "Invalid access token"))
     with (
         patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock),
@@ -180,6 +298,7 @@ async def test_failed_password_login_requests_reauth(hass, mock_config_entry, er
 async def test_coordinator_recovers_rejected_token(coordinator, mock_account, method):
     """All three polling stages must propagate rejection and retry the update."""
     coordinator.account = mock_account
+    mock_account.auth_handler.async_renew.return_value = False
     operation = getattr(mock_account, method)
     operation.side_effect = [ApiError(403, "Invalid access token"), operation.return_value]
     with patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear:
@@ -187,7 +306,7 @@ async def test_coordinator_recovers_rejected_token(coordinator, mock_account, me
     assert data["modules"]
     assert coordinator._consecutive_transient_errors == 0
     clear.assert_awaited_once()
-    mock_account.auth_handler.authenticate.assert_awaited_once()
+    mock_account.auth_handler.async_login.assert_awaited_once()
     assert operation.await_count == 2
 
 
@@ -195,6 +314,7 @@ async def test_coordinator_recovers_rejected_token(coordinator, mock_account, me
 async def test_coordinator_auth_error_requests_reauth(coordinator, mock_account, method):
     """Auth failures must never be hidden by stale status/events data."""
     coordinator.account = mock_account
+    mock_account.auth_handler.async_renew.return_value = False
     getattr(mock_account, method).side_effect = AuthError("Bad credentials")
     with (
         patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock) as clear,
@@ -202,14 +322,15 @@ async def test_coordinator_auth_error_requests_reauth(coordinator, mock_account,
     ):
         await coordinator._async_update_data()
     clear.assert_awaited_once()
-    mock_account.auth_handler.authenticate.assert_not_awaited()
+    mock_account.auth_handler.async_login.assert_not_awaited()
 
 
 async def test_coordinator_password_service_outage_is_retryable(coordinator, mock_account):
     """A 503 during forced login is an update failure, not a reauth prompt."""
     coordinator.account = mock_account
+    mock_account.auth_handler.async_renew.return_value = False
     mock_account.async_update_topology.side_effect = ApiError(403, "Invalid access token")
-    mock_account.auth_handler.authenticate.side_effect = ApiError(503, "Service unavailable")
+    mock_account.auth_handler.async_login.side_effect = ApiError(503, "Service unavailable")
     with (
         patch("custom_components.bticino_intercom.auth.async_clear_tokens", new_callable=AsyncMock),
         pytest.raises(UpdateFailed),
@@ -262,7 +383,8 @@ async def test_setup_continues_after_api_token_recovery(
             hass, mock_config_entry, mock_auth_handler, mock_account, mock_websocket_client, mock_signaling_client
         )
     assert entry.state is config_entries.ConfigEntryState.LOADED
-    mock_auth_handler.authenticate.assert_awaited_once()
+    mock_auth_handler.async_renew.assert_awaited_once()
+    mock_auth_handler.async_login.assert_not_awaited()
 
 
 @pytest.mark.parametrize("stage", ["connect", "refresh"])
@@ -323,7 +445,7 @@ async def test_real_password_auth_classification(hass, mock_config_entry, failur
     refresh_context = MagicMock()
     refresh_context.__aenter__ = AsyncMock(side_effect=TimeoutError())
     session.post.side_effect = [refresh_context, context]
-    auth = AuthHandler(username="test@example.com", password="secret", session=session)
+    auth = SerializedAuthHandler(username="test@example.com", password="secret", session=session)
     auth.set_tokens("expired", "refresh", expires_at=0)
     with (
         patch.object(auth, "authenticate", wraps=auth.authenticate) as authenticate,
@@ -345,6 +467,7 @@ async def test_real_password_auth_classification(hass, mock_config_entry, failur
 async def test_coordinator_transient_auth_error_is_retryable(coordinator, mock_account, method, cause):
     """Token-endpoint outages at any polling stage must not request reauth."""
     coordinator.account = mock_account
+    mock_account.auth_handler.async_renew.return_value = False
     error = AuthError("Authentication failed")
     error.__cause__ = cause
     operation = getattr(mock_account, method)
@@ -355,7 +478,7 @@ async def test_coordinator_transient_auth_error_is_retryable(coordinator, mock_a
     ):
         await coordinator._async_update_data()
     clear.assert_not_awaited()
-    mock_account.auth_handler.authenticate.assert_not_awaited()
+    mock_account.auth_handler.async_login.assert_not_awaited()
     operation.side_effect = None
     assert (await coordinator._async_update_data())["modules"]
 

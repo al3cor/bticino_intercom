@@ -17,6 +17,10 @@ dell'aggiornamento. Si scrive per chi usa l'integrazione, in parole semplici.
 - L'elenco dei dispositivi si scarica dal cloud Netatmo una volta l'ora invece che ogni 5 minuti: circa un quarto di
   chiamate in meno, per restare nel nuovo limite di Netatmo da marzo 2027 (dall'integrazione originale).
 
+### Corretto
+- Meno email di Netatmo per un nuovo accesso all'account: quando Netatmo rifiuta la chiave temporanea, l'integrazione
+  la rinnova e usa la password solo se il rinnovo non riesce. Inoltre fa un solo rinnovo alla volta.
+
 ## v2.0.5.7 (11/12/2026)
 
 ### Corretto

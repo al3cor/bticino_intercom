@@ -40,9 +40,10 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.storage import Store
-from pybticino import AsyncAccount, AuthHandler, WebsocketClient
+from pybticino import AsyncAccount, WebsocketClient
 from pybticino.exceptions import ApiError, AuthError, PyBticinoException
 
+from .auth import SerializedAuthHandler as AuthHandler
 from .auth import async_with_auth_retry
 from .call_answerer import (
     DEFAULT_MAX_DURATION,
