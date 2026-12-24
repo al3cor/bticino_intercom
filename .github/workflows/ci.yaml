@@ -71,6 +71,8 @@ jobs:
           pip install --upgrade pip
           pip install pytest pytest-asyncio pytest-homeassistant-custom-component freezegun
           pip install websockets PyTurboJPEG
+          # habluetooth 10 breaks the fixtures of the 2026.10 test package.
+          pip install "habluetooth<10"
           # The same requirements Home Assistant installs, all from PyPI.
           jq -r '.requirements[]' custom_components/bticino_intercom/manifest.json | xargs pip install
 

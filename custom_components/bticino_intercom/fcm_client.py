@@ -63,7 +63,9 @@ PUSH_APP_TYPE = "app_camera"
 _GMS_VERSION = "243930038"
 _ANDROID_SDK = "33"
 _FCM_CLIENT_VERSION = "fcm-24.0.0"
-_FIREBASE_APP_NAME_HASH = base64.urlsafe_b64encode(hashlib.sha1(b"[DEFAULT]").digest()).decode().rstrip("=")
+_FIREBASE_APP_NAME_HASH = (
+    base64.urlsafe_b64encode(hashlib.sha1(b"[DEFAULT]", usedforsecurity=False).digest()).decode().rstrip("=")
+)
 # PHONE_REGISTRATION_ERROR is common right after a new checkin; a retry clears it.
 _REGISTER_ATTEMPTS = 5
 
