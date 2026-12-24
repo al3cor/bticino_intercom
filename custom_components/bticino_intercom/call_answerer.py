@@ -232,7 +232,8 @@ async def async_send_answer(signaling: SignalingClient, sdp: str, session_id: st
     if ack is None:
         return False
     if error := ack.get("error"):
-        raise CallAnswerError(f"The answer was refused: {error.get('message', error)}")
+        reason = error.get("message", error) if isinstance(error, dict) else error
+        raise CallAnswerError(f"The answer was refused: {reason}", "answer_failed", error=reason)
     _LOGGER.debug("Call %s: answer acked in %.1fs", session_id, asyncio.get_running_loop().time() - started)
     return True
 
@@ -253,7 +254,10 @@ async def async_send_player(signaling: SignalingClient, call: dict[str, Any], va
             correlation_id=str(call.get("correlation_id") or ""),
             device_id=call.get("device_id") or "",
         )
-        await send_player(value, session_id=session_id)
+        # Not waiting for the ack: it only says the cloud took the command, and
+        # a late one must not hang up a call that is already up. accepted_call
+        # is what tells that the device left the ring.
+        await send_player(value, session_id=session_id, wait_for_ack=False)
         return
     message = {
         "action": "rtc",

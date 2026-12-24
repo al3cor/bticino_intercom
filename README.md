@@ -27,9 +27,11 @@
 > - answering a Classe 300 EOS ring works **right after installing**: no key, no file from the Android app, no
 >   manual step. The push receiver registers with the app's public identifiers only, as found by thekoma
 >   ([0bb04c5](https://github.com/k-the-hidden-hero/bticino_intercom/commit/0bb04c5)); fedem95's receiver, tested on
->   the Classe 300 EOS, is carried in the integration (`fcm_client.py`), together with the resubscribe that waits for
->   its ack (pybticino#37, merged but not released), so only released packages are needed: `pybticino==1.10.1` and
+>   the Classe 300 EOS, is carried in the integration (`fcm_client.py`), so only released packages are needed:
+>   `pybticino==1.11.0` and
 >   `firebase-messaging==0.4.5`, installed by Home Assistant itself;
+> - from fedem95 (7aff7fd): no ICE candidate goes out before the device has accepted the answer, so a call answered
+>   over mobile data no longer loses the one candidate that works;
 > - the topology is fetched once an hour instead of at every poll (from #140), to stay under the Netatmo API limit;
 >
 > The companion card with the matching changes is in [al3cor/bticino_ha_extras](https://github.com/al3cor/bticino_ha_extras).
@@ -442,7 +444,7 @@ When reporting a bug:
 
 - Home Assistant 2026.5.0 or later (on older versions, use the v1.9.x releases)
 - A BTicino Classe 100X, 300X or 300 EOS, or a BTicino/Legrand EasyKit, connected to the Netatmo cloud
-- [pybticino](https://github.com/k-the-hidden-hero/pybticino) >= 1.10.1 (installed automatically)
+- [pybticino](https://github.com/k-the-hidden-hero/pybticino) 1.11.0 (installed automatically)
 - [aiortc](https://github.com/aiortc/aiortc) >= 1.16 (installed automatically; used to answer Classe 300 EOS calls from Home Assistant)
 
 ---

@@ -7,7 +7,7 @@ Il titolo di ogni versione (`## vX.Y.Z.N (GG/MM/AAAA)`) deve iniziare col nome d
 sezione diventa la descrizione della release su GitHub, che il Marketplace di Home Assistant mostra nella finestra
 dell'aggiornamento. Si scrive per chi usa l'integrazione, in parole semplici.
 
-## v2.0.5.8 (21/12/2026)
+## v2.0.5.8 (24/12/2026)
 
 ### Migliorato
 - La risposta alle chiamate della Classe 300 EOS funziona appena installata l'integrazione: non serve più estrarre un
@@ -18,6 +18,9 @@ dell'aggiornamento. Si scrive per chi usa l'integrazione, in parole semplici.
   chiamate in meno, per restare nel nuovo limite di Netatmo da marzo 2027 (dall'integrazione originale).
 
 ### Corretto
+- Rispondendo a uno squillo, soprattutto dal telefono fuori casa, il collegamento poteva non riuscire: ora
+  l'integrazione aspetta che il citofono abbia accettato la risposta prima di completarlo (correzione di fedem95).
+- Se il citofono rifiuta la risposta, la scheda lo dice e si può riprovare.
 - Meno email di Netatmo per un nuovo accesso all'account: quando Netatmo rifiuta la chiave temporanea, l'integrazione
   la rinnova e usa la password solo se il rinnovo non riesce. Inoltre fa un solo rinnovo alla volta.
 

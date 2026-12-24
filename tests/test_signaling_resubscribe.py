@@ -1,13 +1,12 @@
-"""The signaling resubscribe waits for the server's ack (pybticino#37, not yet released)."""
+"""The signaling resubscribe waits for the server's ack (pybticino#37, released in 1.11.0)."""
 
 import asyncio
 import json
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
+from pybticino import SignalingClient
 from pybticino.exceptions import PyBticinoException
-
-from custom_components.bticino_intercom.signaling import SignalingClient
 
 
 def _client():
@@ -62,14 +61,14 @@ async def test_not_connected_raises():
 async def test_other_acks_still_reach_pybticino():
     """An offer ack (with a session) while a resubscribe waits is not taken for the subscribe ack."""
     client = _client()
-    client._handle_ack = AsyncMock()
     task = asyncio.create_task(client.resubscribe(timeout=1))
     while not client._websocket.send.await_count:
         await asyncio.sleep(0)
     offer_ack = {"type": "ack", "status": "ok", "session_id": "s1", "tag_id": "t", "correlation_id": "42"}
     await client._handle_message(offer_ack)
-    client._handle_ack.assert_awaited_once_with(offer_ack)
+    await asyncio.sleep(0)
     assert not task.done()
+    assert client._session_id == "s1", "the offer's ack was handled as an offer's"
     await client._handle_message({"type": "ack", "status": "ok", "correlation_id": 0})
     await task
 

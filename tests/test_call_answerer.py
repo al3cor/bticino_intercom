@@ -232,7 +232,7 @@ async def test_player_message_uses_pybticino_when_it_has_it() -> None:
     await call_answerer.async_send_player(signaling, _call("v=0\r\n"), "unmute")
     signaling.set_session_from_push.assert_called_once()
     assert signaling.set_session_from_push.call_args.kwargs["session_id"] == SESSION_ID
-    signaling.send_player.assert_awaited_once_with("unmute", session_id=SESSION_ID)
+    signaling.send_player.assert_awaited_once_with("unmute", session_id=SESSION_ID, wait_for_ack=False)
     signaling._send.assert_not_awaited()
 
 
@@ -610,3 +610,18 @@ async def test_closing_a_view_that_took_the_call_ends_it(hass: HomeAssistant, ac
     await async_answer_call(hass, "entry1", from_view=True)
     call_answerer.async_bridge_ended(hass, "entry1", SESSION_ID)
     coordinator.async_call_ended_here.assert_called_once_with(SESSION_ID)
+
+
+async def test_player_message_with_the_real_client_does_not_wait() -> None:
+    """The released client takes the ring's session and sends one unmute, without waiting for its ack."""
+    from pybticino import PyBticinoException, SignalingClient
+
+    client = SignalingClient(MagicMock())
+    client._send = AsyncMock()
+    await asyncio.wait_for(call_answerer.async_send_player(client, _call("v=0\r\n"), "unmute"), timeout=1)
+    client._send.assert_awaited_once()
+    assert client._send.await_args.args[0]["data"] == {"type": "player", "value": "unmute"}
+    # unmute toggles: a second one on the same call is refused, not sent.
+    with pytest.raises(PyBticinoException, match="already unmuted"):
+        await call_answerer.async_send_player(client, _call("v=0\r\n"), "unmute")
+    client._send.assert_awaited_once()
